@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План прикорма</title>
+<style>
+:root{
+  --bg:#F7F3EC; --card:#FFFFFF; --ink:#2B2724; --ink2:#4A443F; --muted:#7A726B; --line:#EAE2D6; --line2:#F2ECE3;
+  --accent:#3E7D5A; --accent-2:#2F6447; --accent-soft:#E3F0E7;
+  --peach:#E58A6C; --peach-soft:#FCEAE2; --peach-ink:#A4492C;
+  --ok:#2E7A4D; --ok-bg:#E2F2E7;
+  --sus:#94600F; --sus-bg:#FBEFD5;
+  --pln:#335E9C; --pln-bg:#E4ECF8;
+  --rx:#B43C32; --rx-bg:#FAE2DE; --rx-tint:#FDF0EE;
+  --lat:#736C66; --lat-bg:#EEEAE4;
+  --eat:#7A68B0; --noeat:#A39A90;
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(70,45,20,.05),0 6px 20px rgba(70,45,20,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+p + p{margin-top:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+
+/* hero */
+.hero{padding:30px 0 20px;background:
+  radial-gradient(900px 260px at 0% 0%,#FBE2D6 0%,rgba(251,226,214,0) 70%),
+  radial-gradient(800px 260px at 100% 0%,#D9EEE1 0%,rgba(217,238,225,0) 70%)}
+.hero-inner{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{width:60px;height:60px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);letter-spacing:-.01em;line-height:1.1}
+.hero-sub{color:var(--ink2);margin-top:6px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.8);border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-size:13px;color:var(--ink2)}
+.hero-warn{background:#FFF7E6;border:1px solid #F0D49A;color:#7A5208;padding:5px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(247,243,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:999px;color:var(--ink2);cursor:pointer;white-space:nowrap;font-size:14.5px}
+.tabs button:hover{background:rgba(0,0,0,.05)}
+.tabs button.active{background:var(--ink);color:#fff}
+main.wrap{padding-top:24px;padding-bottom:40px}
+
+/* cards & layout */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:19px;font-weight:650;margin-bottom:12px;line-height:1.25}
+.card h3{font-size:15px;font-weight:650;margin-bottom:6px}
+.lead{color:var(--ink2);margin-bottom:14px;max-width:860px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.grid{display:grid;gap:18px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:18px}
+.stat{padding:16px 20px;margin:0;border-top:4px solid var(--line)}
+.stat.ok{border-top-color:#9CCBAE}.stat.sus{border-top-color:#E9C77E}.stat.pln{border-top-color:#9DB6DD}.stat.rx{border-top-color:#E7A59C}.stat.eat{border-top-color:#B6AAD8}
+.stat .k{font-size:13px;color:var(--muted)}
+.stat .v{font-size:34px;font-weight:700;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .v.txt{font-size:22px;margin-top:8px}
+.stat .d{font-size:13px;color:var(--ink2);margin-top:4px}
+.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-bottom:18px}
+.two > .card{margin:0}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:900px){.two,.cols2{grid-template-columns:1fr}}
+ul.clean{margin:6px 0 0;padding-left:18px} ul.clean li{margin:4px 0}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.6}
+.st-ok{background:var(--ok-bg);color:var(--ok)} .st-suspect{background:var(--sus-bg);color:var(--sus)} .st-planned{background:var(--pln-bg);color:var(--pln)} .st-reaction{background:var(--rx-bg);color:var(--rx)} .st-later{background:var(--lat-bg);color:var(--lat)}
+.k-base{background:var(--peach-soft);color:var(--peach-ink)} .k-retest{background:var(--sus-bg);color:var(--sus)} .k-new{background:var(--pln-bg);color:var(--pln)}
+.v-high{background:var(--rx-bg);color:var(--rx)} .v-mid{background:var(--sus-bg);color:var(--sus)} .v-low{background:var(--ok-bg);color:var(--ok)} .v-always{background:var(--pln-bg);color:var(--pln)} .v-few,.v-unclear,.v-none{background:var(--lat-bg);color:var(--lat)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.adots{font-size:10px;letter-spacing:1px;white-space:nowrap}
+.adots span{letter-spacing:0;font-size:12.5px;color:var(--ink2);margin-left:3px}
+.a-low{color:#7FB491}.a-mid{color:#D9A548}.a-high{color:#D06A5E}
+.cg{margin-bottom:14px}
+.cg .chips .pill{font-size:13px}
+
+/* now card */
+.now{border:1.5px solid #CFE3D6;background:linear-gradient(180deg,#F5FBF7 0%,#fff 55%)}
+.now-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.now-title{font-size:28px;margin:10px 0 2px;font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.progress{height:8px;background:var(--line2);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress>div{height:100%;background:var(--accent);border-radius:99px}
+.scheme{background:#FBF8F3;border:1px solid var(--line2);border-radius:var(--r-sm);padding:12px 14px;margin:12px 0;font-size:14.5px}
+.warn{background:var(--rx-tint);border:1px solid #F1C7C0;color:#8E2F27;border-radius:var(--r-sm);padding:10px 14px;margin:10px 0;font-size:14px}
+.info{background:#F3F7FC;border:1px solid #D5E1F1;color:#2A4C7E;border-radius:var(--r-sm);padding:10px 14px;margin:10px 0;font-size:14px}
+.note{color:var(--ink2);font-size:14px}
+.next-list{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink2)}
+.next-list b{color:var(--ink)}
+
+/* buttons */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{border:1px solid transparent;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600;font-size:14px;background:var(--ink);color:#fff;transition:transform .05s,filter .15s,background .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)} .btn:active{transform:translateY(1px)}
+.btn.ok{background:var(--accent)} .btn.danger{background:var(--rx)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)} .btn.ghost:hover{background:#FAF7F2;filter:none}
+.btn.sm{padding:5px 12px;font-size:13px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;min-width:32px;height:32px;cursor:pointer;color:var(--ink2);font-size:14px}
+.icon-btn:hover{background:#FAF7F2} .icon-btn:disabled{opacity:.3;cursor:default}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-weight:600;font-size:13px}
+.link:hover{text-decoration:underline}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:0 -8px;padding:0 8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650;border-bottom-color:var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.plan-table{min-width:900px}
+.plan-table tr.current td{background:#F2F9F4}
+.plan-table tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);width:34px}
+.pn{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.em{font-size:20px;width:26px;text-align:center;flex:none}
+.scheme-cell{font-size:13.5px;color:var(--ink2);max-width:430px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.prod-table{min-width:880px}
+.prod-table select{padding:5px 8px;font-size:13.5px}
+.prod-note{font-size:12.5px;color:var(--muted);margin-top:3px;max-width:380px}
+.rxrow td{background:var(--rx-tint)}
+.mini{display:inline-flex;gap:4px;align-items:center;background:#F6F2EC;border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0;font-size:13px;white-space:nowrap}
+.mini.fx{background:var(--pln-bg);color:#26497A}
+.mini.rx{background:var(--rx-bg);color:#8E2F27;font-weight:600}
+.norm-table td,.norm-table th{text-align:center}
+.norm-table td:first-child,.norm-table th:first-child{text-align:left}
+.norm-table .hl{background:var(--accent-soft);font-weight:700}
+.norm-table th.hl{color:var(--accent-2)}
+
+/* chips (form) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;font-size:14px;display:inline-flex;gap:6px;align-items:center;transition:background .12s,border-color .12s}
+.chip:hover{border-color:#D3C8B9}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:#1F523A;font-weight:600}
+.chip.rx.on{background:var(--rx-bg);border-color:var(--rx);color:#8E2F27}
+.chip.fx.on{background:var(--pln-bg);border-color:var(--pln);color:#26497A}
+.chip.none.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.chip .new{font-size:11px;background:var(--pln-bg);color:var(--pln);border-radius:99px;padding:0 7px;font-weight:700}
+.chip .st{font-size:11px;color:var(--muted);font-weight:400}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter-row .chip{font-size:13px;padding:4px 12px}
+
+/* forms */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;color:var(--ink);font-weight:400;font-size:14.5px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,125,90,.15)}
+textarea{min-height:72px;resize:vertical;width:100%}
+label.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);cursor:pointer;font-weight:400}
+.field{margin:18px 0}
+.flabel{font-size:13px;font-weight:650;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.form-head h2{margin:0}
+
+/* recs */
+.recs{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:16px}
+.recs li{counter-increment:r;position:relative;padding-left:46px;color:var(--ink2)}
+.recs li b{color:var(--ink)}
+.recs li::before{content:counter(r);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--peach-soft);color:var(--peach-ink);font-weight:700;display:grid;place-items:center;font-size:14px}
+
+/* analysis */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-bottom:6px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.rk-row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.5fr);gap:8px 28px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.rk-row:last-child{border-bottom:0}
+@media (max-width:760px){.rk-row{grid-template-columns:1fr}}
+.rk-name{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rk-hint{font-size:13px;color:var(--muted)}
+.rk-foot{padding:14px 0 2px;border-top:1px solid var(--line2);font-size:14px}
+.rk-foot .chips{margin:8px 0 4px}
+.bar-line{display:grid;grid-template-columns:96px 1fr 120px;align-items:center;gap:10px;font-size:13px;padding:3px 0}
+.bar-line .bl{color:var(--muted)}
+.track{height:10px;background:var(--line2);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.fill.f1{background:var(--eat)} .fill.f0{background:var(--noeat)}
+.bv{font-variant-numeric:tabular-nums;color:var(--ink2)}
+.mx-wrap{overflow-x:auto;padding-bottom:4px}
+.mx{border-collapse:separate;border-spacing:0;width:auto}
+.mx th,.mx td{padding:0;border:0;text-align:center;vertical-align:middle}
+.mx th{font-size:11px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;padding:4px 0 6px;min-width:28px}
+.mx th .wd{font-weight:400;font-size:10px}
+.mx .mx-name{position:sticky;left:0;background:#fff;text-align:left;padding:0 14px 0 0;white-space:nowrap;font-size:13.5px;z-index:1;min-width:190px}
+.mx td{width:28px;height:28px}
+.mx td.rx,.mx th.rx{background:var(--rx-tint)}
+.mx .cell{display:block;width:18px;height:18px;margin:auto;border-radius:5px;background:var(--eat)}
+.mx td.nr{background-image:repeating-linear-gradient(135deg,transparent 0 4px,#EDE5DA 4px 5px)}
+.mx .dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--rx);margin:auto;box-shadow:0 0 0 2px #fff}
+.mx .dash{display:block;width:8px;height:2px;background:#CFC6BB;margin:auto;border-radius:2px}
+.mx tr.rx-row td{border-bottom:1px solid var(--line);height:34px}
+.mx tr.rx-row .mx-name{font-weight:700}
+.mx tr.gap td{height:6px}
+.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.cause{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;background:#fff;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.cause input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.cause.done{background:#F5FAF6;border-color:#CFE3D6}
+.cause .ct{font-weight:650}
+.cause .cd{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.cause .tipline{font-size:13px;color:var(--accent-2);margin-top:6px}
+
+/* season */
+.months-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.months-bar .chip{padding:4px 12px;font-size:13px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sitem{display:flex;gap:12px;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:#fff}
+.sem{font-size:28px;line-height:1}
+.sname{font-weight:650}
+.smeta{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.snote{font-size:13px;color:var(--ink2);margin-top:4px}
+
+/* dialog */
+dialog{border:0;border-radius:var(--r);padding:0;max-width:660px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
+dialog::backdrop{background:rgba(43,39,36,.38)}
+dialog form{padding:24px}
+dialog h2{font-size:20px;margin-bottom:16px}
+.months{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 0;width:52px;cursor:pointer;font-size:13px}
+.mchip.on{background:var(--accent-soft);border-color:var(--accent);color:#1F523A;font-weight:600}
+.dlg-actions{display:flex;gap:10px;align-items:center;margin-top:20px}
+.dlg-actions .sp{flex:1}
+
+/* misc */
+.tip{position:fixed;z-index:100;pointer-events:none;background:#2B2724;color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .08s;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:200;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:40px 24px}
+.empty .big{font-size:44px;margin-bottom:8px}
+footer{color:var(--muted);font-size:13px;padding:18px 0 40px;border-top:1px solid var(--line)}
+
+@media print{
+  .tabs,.no-print,.btn,.icon-btn,.link,.hero-warn,#toast,.tip,.btn-row,.acts{display:none!important}
+  body{background:#fff;font-size:12px}
+  .card{box-shadow:none;break-inside:avoid;border-color:#ddd}
+  .hero{background:none;padding:8px 0}
+  .plan-table,.prod-table{min-width:0}
+  .plan-table tr.current td{background:#eef6f0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="brand">
+      <div class="logo">🥄</div>
+      <div>
+        <h1>План прикорма</h1>
+        <p class="hero-sub" id="heroSub"></p>
+      </div>
+    </div>
+    <div class="hero-meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Разделы">
+  <div class="wrap" id="tabs">
+    <button data-tab="overview">🏠 Обзор</button>
+    <button data-tab="plan">🗓 План ввода</button>
+    <button data-tab="diary">📓 Дневник</button>
+    <button data-tab="analysis">🔍 Красные щёчки</button>
+    <button data-tab="products">🥕 Продукты</button>
+    <button data-tab="norms">🍽 Режим и нормы</button>
+    <button data-tab="season">❄️ Сезон</button>
+    <button data-tab="settings">⚙️ Настройки</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="tab" id="tab-overview"><div id="overview"></div></section>
+  <section class="tab" id="tab-plan" hidden><div id="plan"></div></section>
+  <section class="tab" id="tab-diary" hidden><div id="diaryForm"></div><div id="diaryList"></div></section>
+  <section class="tab" id="tab-analysis" hidden><div id="analysis"></div></section>
+  <section class="tab" id="tab-products" hidden><div id="products"></div></section>
+  <section class="tab" id="tab-norms" hidden><div id="norms"></div></section>
+  <section class="tab" id="tab-season" hidden><div id="season"></div></section>
+  <section class="tab" id="tab-settings" hidden><div id="settings"></div></section>
+</main>
+
+<footer class="wrap">
+  Справочная страница, не заменяет осмотр и консультацию педиатра или аллерголога. Ориентиры — по общим принципам Национальной программы оптимизации вскармливания детей первого года жизни (РФ) и рекомендациям ВОЗ/ESPGHAN; для малыша со склонностью к покраснениям сроки ввода аллергенных продуктов взяты с запасом. Данные хранятся только в этом браузере — делайте экспорт для резервной копии.
+</footer>
+
+<dialog id="pDialog">
+  <form id="pForm" method="dialog">
+    <h2 id="pTitle">Продукт</h2>
+    <div class="form-grid">
+      <label class="f">Название<input type="text" name="pName" required></label>
+      <label class="f">Значок (эмодзи)<input type="text" name="pEmoji" maxlength="8" placeholder="🥕"></label>
+      <label class="f">Группа<select name="pGroup"></select></label>
+      <label class="f">Аллергенность<select name="pAllergen"></select></label>
+      <label class="f">С какого возраста, мес.<input type="number" name="pMinAge" min="4" max="48"></label>
+      <label class="f">Дней на ввод (пусто — по умолчанию)<input type="number" name="pDays" min="1" max="30"></label>
+      <label class="f">Статус<select name="pStatus"></select></label>
+    </div>
+    <div class="field">
+      <div class="flabel">Сезон — месяцы, когда продукт свежий или из лёжки</div>
+      <div class="months" id="pMonths"></div>
+      <label class="check" style="margin-top:10px"><input type="checkbox" name="pFrozen"> Вне сезона — брать замороженный / баночный</label>
+    </div>
+    <label class="f">Заметка<textarea name="pNote" placeholder="Как готовить, на что обратить внимание"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="pDelete" style="color:var(--rx)">Удалить</button>
+      <span class="sp"></span>
+      <button type="button" class="btn ghost" data-action="close-dialog">Отмена</button>
+      <button type="submit" class="btn ok">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ============ helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const toISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromISO = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const todayISO = () => toISO(new Date());
+const isISO = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+const addDays = (s, n) => { const d = fromISO(s); d.setDate(d.getDate() + n); return toISO(d); };
+const addMonths = (s, n) => {
+  const d = fromISO(s); const day = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + n);
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last)); return toISO(d);
+};
+const daysBetween = (a, b) => Math.round((fromISO(b) - fromISO(a)) / 864e5);
+const maxISO = (...xs) => xs.filter(Boolean).sort().pop();
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clampNum = (v, lo, hi, def) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
+const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
+
+const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MONTHS_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+
+const fmtD = s => { const d = fromISO(s); return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`; };
+const fmtShort = s => { const d = fromISO(s); return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`; };
+function fmtRange(a, b) {
+  if (a === b) return fmtD(a);
+  const da = fromISO(a), db = fromISO(b);
+  if (da.getMonth() === db.getMonth() && da.getFullYear() === db.getFullYear()) return `${da.getDate()}–${db.getDate()} ${MONTHS_GEN[db.getMonth()]}`;
+  return `${fmtShort(a)} – ${fmtShort(b)}`;
+}
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b === 1) return one;
+  if (b >= 2 && b <= 4) return few;
+  return many;
+}
+const daysWord = n => `${n} ${plural(n, 'день', 'дня', 'дней')}`;
+function ageAt(birth, date) {
+  if (!isISO(birth) || !isISO(date) || birth > date) return null;
+  const b = fromISO(birth), d = fromISO(date);
+  let m = (d.getFullYear() - b.getFullYear()) * 12 + (d.getMonth() - b.getMonth());
+  while (m > 0 && addMonths(birth, m) > date) m--;
+  while (addMonths(birth, m + 1) <= date) m++;
+  return { m, d: daysBetween(addMonths(birth, m), date) };
+}
+function fmtAge(a) {
+  if (!a) return '';
+  let s = `${a.m} ${plural(a.m, 'месяц', 'месяца', 'месяцев')}`;
+  if (a.d) s += ` ${a.d} ${plural(a.d, 'день', 'дня', 'дней')}`;
+  return s;
+}
+function seasonName(m) { return m === 12 || m <= 2 ? 'зима' : m <= 5 ? 'весна' : m <= 8 ? 'лето' : 'осень'; }
+const curMonth = () => new Date().getMonth() + 1;
+
+/* ============ reference data ============ */
+const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const STATUS = {
+  ok:       { label: 'Ест, без реакции', short: 'Ест', icon: '✓' },
+  suspect:  { label: 'Подозрение — убрать и проверить', short: 'Подозрение', icon: '?' },
+  planned:  { label: 'В плане — новый продукт', short: 'В плане', icon: '＋' },
+  reaction: { label: 'Была реакция — исключён', short: 'Реакция', icon: '✕' },
+  later:    { label: 'Отложен', short: 'Позже', icon: '⏸' },
+};
+const STATUS_RANK = { ok: 0, suspect: 1, planned: 2, reaction: 3, later: 4 };
+const PENDING = ['suspect', 'planned'];
+const GROUPS = { veg: 'Овощи', fruit: 'Фрукты', cereal: 'Каши', meat: 'Мясо', fish: 'Рыба', egg: 'Яйцо', dairy: 'Молочное', fat: 'Масло', other: 'Другое' };
+const ALLERGEN = { low: 'низкая', mid: 'средняя', high: 'высокая' };
+const REACTIONS = {
+  cheeks: { label: 'Красные щёчки', skin: true },
+  rash:   { label: 'Сыпь на теле', skin: true },
+  dry:    { label: 'Сухость, шелушение', skin: true },
+  mouth:  { label: 'Покраснение вокруг рта', skin: false },
+  stool:  { label: 'Изменение стула', skin: false },
+  gas:    { label: 'Газы, беспокойство', skin: false },
+  spit:   { label: 'Срыгивание, рвота', skin: false },
+};
+const FACTORS = {
+  'f:cold':  { name: 'Прогулка в мороз / ветер', emoji: '❄️' },
+  'f:teeth': { name: 'Зубки, слюни', emoji: '🦷' },
+  'f:mom':   { name: 'Новое в рационе мамы', emoji: '🤱' },
+  'f:care':  { name: 'Новый крем, порошок, салфетки', emoji: '🧴' },
+  'f:sick':  { name: 'Болезнь, прививка, лекарство', emoji: '🤒' },
+  'f:heat':  { name: 'Перегрев, жарко дома', emoji: '🌡️' },
+};
+const SCHEME_NEW = {
+  veg:    'Д1 — 1 ч. л. (≈5 г) утром, перед основным блюдом → Д2 — 2 ч. л. → Д3 — 30 г → Д4 — 60–80 г → Д5 — до 100–150 г.',
+  fruit:  'Д1 — ½–1 ч. л. → Д2 — 2 ч. л. → Д3 — 20 г → Д4 — 40 г → Д5 — до 60 г. Давать после каши или овощей.',
+  cereal: 'Д1 — 1 ч. л. жидкой каши → Д2 — 2–3 ч. л. → Д3 — 50 г → Д4 — 100 г → Д5 — до 150 г. Безмолочная, на воде / грудном молоке / привычной смеси.',
+  meat:   'Д1 — ½ ч. л. в овощное пюре → Д2 — 1 ч. л. → Д3 — 2 ч. л. → Д4–5 — 20–30 г. К 7 мес. — до 50 г в день.',
+  fish:   'Д1 — ½ ч. л. → Д2 — 1 ч. л. → постепенно до 30 г. Дальше 1–2 раза в неделю вместо мяса.',
+  egg:    'Д1 — крупинка крутого желтка → каждый день чуть больше → к концу периода ¼ желтка. С кашей или овощами.',
+  dairy:  'Д1 — ½ ч. л. (кефир — 20–30 мл) → удваивать ежедневно; творог — до 40 г, кефир — до 150–200 мл.',
+  fat:    'Д1 — 1–2 капли в овощное пюре → Д2 — ¼ ч. л. → Д3 — ½ ч. л.; дальше до 1 ч. л. (5 г) в день.',
+  other:  'Начинать с ½–1 ч. л. и удваивать порцию каждый день.',
+};
+
+const DEFAULT_PRODUCTS = [
+  { id: 'zucchini', name: 'Кабачок', emoji: '🥒', group: 'veg', allergen: 'low', minAge: 4, status: 'ok', season: [6, 7, 8, 9, 10], frozen: true, note: 'Зимой — шоковая заморозка или баночное монопюре для детского питания.' },
+  { id: 'broccoli', name: 'Брокколи', emoji: '🥦', group: 'veg', allergen: 'low', minAge: 4, status: 'ok', season: [7, 8, 9, 10], frozen: true, note: 'Зимой — шоковая заморозка.' },
+  { id: 'cauliflower', name: 'Цветная капуста', emoji: '🤍', group: 'veg', allergen: 'low', minAge: 4, status: 'ok', season: [7, 8, 9, 10], frozen: true, note: 'Зимой — шоковая заморозка.' },
+  { id: 'rice', name: 'Рисовая каша', emoji: '🍚', group: 'cereal', allergen: 'low', minAge: 4, status: 'ok', season: ALL, note: 'Только безмолочная. Если на коробке «молочная» или в составе сухое молоко — это белок коровьего молока, одна из частых причин красных щёк. Проверьте состав!' },
+  { id: 'pear', name: 'Груша', emoji: '🍐', group: 'fruit', allergen: 'low', minAge: 4, status: 'ok', season: [8, 9, 10, 11, 12, 1], note: 'Светлые сорта. Сок до года не нужен.' },
+  { id: 'turkey', name: 'Индейка', emoji: '🦃', group: 'meat', allergen: 'low', minAge: 6, status: 'planned', season: ALL, note: 'Железо! К 6 месяцам запасы железа с рождения заканчиваются. Гипоаллергенное мясо.' },
+  { id: 'potato', name: 'Картофель', emoji: '🥔', group: 'veg', allergen: 'mid', minAge: 4, status: 'suspect', season: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5], note: 'Не больше ⅓ овощной порции. Очищенный нарезанный картофель вымачивать 1–2 ч.' },
+  { id: 'apple', name: 'Яблоко (зелёное)', emoji: '🍏', group: 'fruit', allergen: 'low', minAge: 4, status: 'suspect', season: [8, 9, 10, 11, 12, 1, 2, 3, 4], note: 'Красные сорта аллергеннее зелёных и жёлтых. Кислое пюре может раздражать кожу вокруг рта — умывайте после еды.' },
+  { id: 'buckwheat', name: 'Гречневая каша', emoji: '🥣', group: 'cereal', allergen: 'mid', minAge: 6, status: 'planned', season: ALL, note: 'Безмолочная, без глютена, в ней много железа.' },
+  { id: 'pumpkin', name: 'Тыква', emoji: '🎃', group: 'veg', allergen: 'mid', minAge: 4, status: 'suspect', season: [8, 9, 10, 11, 12, 1, 2, 3], note: 'Ярко-оранжевая — средняя аллергенность. Зимой — в самом сезоне.' },
+  { id: 'oil', name: 'Растительное масло', emoji: '🫒', group: 'fat', allergen: 'low', minAge: 6, status: 'planned', days: 3, season: ALL, note: 'Оливковое или подсолнечное рафинированное — в готовое овощное пюре.' },
+  { id: 'banana', name: 'Банан', emoji: '🍌', group: 'fruit', allergen: 'mid', minAge: 4, status: 'suspect', season: ALL, note: 'Импорт, круглый год. Средняя аллергенность.' },
+  { id: 'rabbit', name: 'Кролик', emoji: '🐇', group: 'meat', allergen: 'low', minAge: 6, status: 'planned', season: ALL, note: 'Гипоаллергенное мясо.' },
+  { id: 'carrot', name: 'Морковь', emoji: '🥕', group: 'veg', allergen: 'high', minAge: 4, status: 'suspect', season: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4], note: 'Подозреваемый №1: высокая аллергенность. Проверяем последней из «старых» продуктов.' },
+  { id: 'cabbage', name: 'Белокочанная капуста', emoji: '🥬', group: 'veg', allergen: 'low', minAge: 7, status: 'planned', season: [7, 8, 9, 10, 11, 12, 1, 2, 3], note: 'Может вызывать газы — начинать с малых порций.' },
+  { id: 'beef', name: 'Говядина / телятина', emoji: '🥩', group: 'meat', allergen: 'mid', minAge: 7, status: 'planned', season: ALL, note: 'При аллергии на белок коровьего молока возможна перекрёстная реакция.' },
+  { id: 'corn', name: 'Кукурузная каша', emoji: '🌽', group: 'cereal', allergen: 'mid', minAge: 6, status: 'planned', season: ALL, note: 'Безмолочная, без глютена. Может крепить.' },
+  { id: 'prune', name: 'Чернослив / слива', emoji: '🟣', group: 'fruit', allergen: 'low', minAge: 6, status: 'planned', season: [8, 9], frozen: true, note: 'Зимой — пюре из чернослива для детского питания. Помогает при запорах.' },
+  { id: 'oat', name: 'Овсяная каша', emoji: '🌾', group: 'cereal', allergen: 'mid', minAge: 7, status: 'planned', season: ALL, note: 'Содержит глютен — вводить понемногу.' },
+  { id: 'yolk', name: 'Желток', emoji: '🥚', group: 'egg', allergen: 'high', minAge: 7, status: 'planned', season: ALL, note: 'Только крутой желток. Учитывая красные щёчки — сроки обсудите с педиатром.' },
+  { id: 'beet', name: 'Свёкла', emoji: '🟪', group: 'veg', allergen: 'mid', minAge: 8, status: 'planned', season: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4], note: 'Слабит; не больше ⅓ овощной порции.' },
+  { id: 'kefir', name: 'Кефир / биолакт детский', emoji: '🥛', group: 'dairy', allergen: 'mid', minAge: 8, status: 'planned', season: ALL, note: 'До 200 мл в день.' },
+  { id: 'cottage', name: 'Творог детский', emoji: '🧀', group: 'dairy', allergen: 'high', minAge: 8, status: 'planned', season: ALL, note: 'Белок коровьего молока. При склонности к аллергии — после консультации.' },
+  { id: 'fish', name: 'Рыба (хек, треска)', emoji: '🐟', group: 'fish', allergen: 'high', minAge: 8, status: 'planned', season: ALL, note: '1–2 раза в неделю вместо мяса.' },
+  { id: 'peas', name: 'Зелёный горошек', emoji: '🟢', group: 'veg', allergen: 'mid', minAge: 8, status: 'planned', season: [6, 7, 8], frozen: true, note: 'Замороженный. Бобовые — возможны газы.' },
+  { id: 'greenbeans', name: 'Стручковая фасоль', emoji: '🫘', group: 'veg', allergen: 'low', minAge: 8, status: 'planned', season: [7, 8, 9], frozen: true, note: 'Замороженная.' },
+  { id: 'chicken', name: 'Курица', emoji: '🐔', group: 'meat', allergen: 'mid', minAge: 8, status: 'planned', season: ALL, note: 'Реагируют чаще, чем на индейку.' },
+];
+
+const SEASONAL = [
+  { pid: 'pumpkin', name: 'Тыква', emoji: '🎃', months: [8, 9, 10, 11, 12, 1, 2, 3], minAge: 6, note: 'Хорошо лежит до весны.' },
+  { pid: 'carrot', name: 'Морковь', emoji: '🥕', months: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4], minAge: 6, note: 'Высокая аллергенность.' },
+  { pid: 'potato', name: 'Картофель', emoji: '🥔', months: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5], minAge: 6, note: 'Не больше ⅓ овощной порции.' },
+  { pid: 'cabbage', name: 'Белокочанная капуста', emoji: '🥬', months: [7, 8, 9, 10, 11, 12, 1, 2, 3], minAge: 7 },
+  { pid: 'beet', name: 'Свёкла', emoji: '🟪', months: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4], minAge: 8, note: 'Слабит.' },
+  { pid: 'zucchini', name: 'Кабачок', emoji: '🥒', months: [6, 7, 8, 9, 10], minAge: 6, frozen: true },
+  { pid: 'broccoli', name: 'Брокколи', emoji: '🥦', months: [7, 8, 9, 10], minAge: 6, frozen: true },
+  { pid: 'cauliflower', name: 'Цветная капуста', emoji: '🤍', months: [7, 8, 9, 10], minAge: 6, frozen: true },
+  { pid: 'peas', name: 'Зелёный горошек', emoji: '🟢', months: [6, 7, 8], minAge: 8, frozen: true },
+  { pid: 'greenbeans', name: 'Стручковая фасоль', emoji: '🫘', months: [7, 8, 9], minAge: 8, frozen: true },
+  { pid: 'apple', name: 'Яблоки зелёные и жёлтые', emoji: '🍏', months: [8, 9, 10, 11, 12, 1, 2, 3, 4], minAge: 6, note: 'Зимние сорта: Антоновка, Семеренко, Голден.' },
+  { pid: 'pear', name: 'Груши', emoji: '🍐', months: [8, 9, 10, 11, 12, 1], minAge: 6, note: 'Светлые сорта.' },
+  { pid: 'prune', name: 'Слива', emoji: '🟣', months: [8, 9], minAge: 6, frozen: true, note: 'Вне сезона — пюре из чернослива.' },
+  { name: 'Абрикос, персик', emoji: '🍑', months: [6, 7, 8], minAge: 8, note: 'Средняя аллергенность.' },
+  { name: 'Черника', emoji: '🫐', months: [7, 8], minAge: 8, frozen: true },
+  { name: 'Хурма', emoji: '🟠', months: [11, 12, 1, 2], minAge: 36, note: 'Много дубильных веществ — крепит.' },
+  { name: 'Мандарины, апельсины', emoji: '🍊', months: [11, 12, 1, 2, 3], minAge: 13, note: 'Высокая аллергенность.' },
+  { name: 'Гранат', emoji: '🔴', months: [10, 11, 12, 1, 2], minAge: 13, note: 'Высокая аллергенность.' },
+  { name: 'Киви', emoji: '🥝', months: [11, 12, 1, 2, 3, 4], minAge: 13, note: 'Высокая аллергенность.' },
+  { name: 'Клюква, брусника', emoji: '🍒', months: [9, 10, 11], minAge: 13, note: 'Кислые, аллергенные; морс — после года.' },
+];
+
+const CAUSES = [
+  { id: 'contact', t: 'Контакт кожи с пюре', d: 'Краснеет сразу после еды и только там, где была еда (щёки, подбородок, вокруг рта) — это раздражение от сока и кислоты (яблоко, тыква), а не аллергия.', tip: 'После каждого кормления умывать тёплой водой и промакивать; перед едой — тонкий слой барьерного крема.' },
+  { id: 'cold', t: 'Мороз и ветер', d: 'Зимой щёки «обветриваются»: краснеют и шелушатся после прогулок.', tip: 'За 30–40 мин до выхода — жирный защитный крем (не увлажняющий на водной основе). Отмечайте прогулки в дневнике.' },
+  { id: 'air', t: 'Сухой воздух в квартире', d: 'Отопление сушит кожу, особенно щёки.', tip: 'Влажность 40–60 %, 20–22 °C, увлажнитель; после купания — эмолент.' },
+  { id: 'teeth', t: 'Зубки и слюни', d: 'В 5–7 месяцев начинается слюнотечение: мокрая кожа на щеках и подбородке краснеет.', tip: 'Промакивать (не тереть), барьерный крем, сухой нагрудник.' },
+  { id: 'overheat', t: 'Перегрев', d: 'Жарко одели, жарко спать — краснеют щёки, появляется потница.', tip: 'Одевать по погоде, в комнате 20–22 °C.' },
+  { id: 'hidden', t: 'Скрытые компоненты', d: 'Многокомпонентные пюре («яблоко-морковь»), молочные каши, детское печенье содержат то, что отдельно не вводили.', tip: 'Пока ищем причину — только монопюре и безмолочные каши; читайте состав.' },
+  { id: 'mom', t: 'Рацион мамы (если есть грудное вскармливание)', d: 'Белки из маминой еды попадают в молоко: коровье молоко, яйца, орехи, цитрусовые, шоколад, красные фрукты.', tip: 'Отмечайте «Новое в рационе мамы» в дневнике — анализ проверит и это.', when: ['unknown', 'breast', 'mixed'] },
+  { id: 'formula', t: 'Смесь', d: 'Обычные смеси сделаны на белке коровьего молока — он тоже может давать покраснения.', tip: 'Не меняйте смесь сами — обсудите с педиатром (бывают смеси на гидролизате белка).', when: ['unknown', 'formula', 'mixed'] },
+  { id: 'care', t: 'Косметика и бытовая химия', d: 'Крем с отдушкой, влажные салфетки, порошок или кондиционер для белья.', tip: 'Средства без отдушек, двойное полоскание белья.' },
+  { id: 'atopic', t: 'Атопический дерматит', d: 'Сухие, шершавые, зудящие пятна на щеках и в складках, обостряются волнами.', tip: 'Повод показаться педиатру или дерматологу: нужен уход эмолентами, иногда — лечение.' },
+];
+
+const NORMS = [
+  ['Каша', '150 г', '150 г', '180 г', '200 г'],
+  ['Овощное пюре', '150 г', '170 г', '180 г', '200 г'],
+  ['Фруктовое пюре', '60 г', '70 г', '80 г', '90–100 г'],
+  ['Мясное пюре', '5–30 г', '50 г', '50 г', '60–70 г'],
+  ['Растительное масло', '3–5 г', '5 г', '6 г', '6 г'],
+  ['Желток', '—', '¼ шт.*', '½ шт.*', '½ шт.*'],
+  ['Рыбное пюре', '—', '—', '5–30 г*', '30–60 г*'],
+  ['Творог', '—', '—', '10–40 г*', '50 г*'],
+  ['Кефир, йогурт детский', '—', '—', '150–200 мл*', '200 мл*'],
+  ['Сливочное масло', '1–4 г*', '4 г*', '5 г*', '6 г*'],
+  ['Грудное молоко / смесь', 'остальные кормления', 'остальные кормления', '2–3 кормления', '2–3 кормления'],
+];
+
+const VERDICT = {
+  high:    { cls: 'v-high', icon: '⚠', label: 'Главный подозреваемый', hint: 'Реакция появляется заметно чаще, когда это было в меню.' },
+  mid:     { cls: 'v-mid', icon: '?', label: 'Возможная причина', hint: 'Связь есть, но данных пока мало — продолжайте вести дневник.' },
+  always:  { cls: 'v-always', icon: '↻', label: 'Был почти каждый день', hint: 'Сравнить не с чем: уберите на 3–5 дней (разгрузка) — тогда станет понятно.' },
+  unclear: { cls: 'v-unclear', icon: '~', label: 'Неясно', hint: 'Однозначной связи пока не видно.' },
+  few:     { cls: 'v-few', icon: '…', label: 'Мало данных', hint: 'Было меньше двух дней.' },
+  low:     { cls: 'v-low', icon: '✓', label: 'Скорее не он', hint: 'С ним и без него реакции бывают одинаково часто.' },
+  none:    { cls: 'v-none', icon: '✓', label: 'Реакций не было', hint: '' },
+};
+const VERDICT_RANK = { high: 6, mid: 5, always: 4, unclear: 3, few: 2, low: 1, none: 0 };
+
+/* ============ state ============ */
+const STORE_KEY = 'prikorm-plan-v1';
+const DEFAULT_BIRTH = '2026-05-15';
+const ui = { tab: 'overview', showAllFoods: false, prodFilter: 'all', seasonMonth: curMonth() };
+
+function defaultState() {
+  const t = todayISO();
+  return {
+    version: 2,
+    child: { name: 'Малыш', birth: DEFAULT_BIRTH, birthConfirmed: true, feeding: 'unknown' },
+    settings: { planStart: t, daysNew: 5, daysRetest: 3, daysBase: 7, baseEnabled: true, windowDays: 2, reactFilter: 'skin' },
+    products: DEFAULT_PRODUCTS.map((p, i) => Object.assign({ emoji: '', note: '', days: null, since: null, frozen: false }, p, { season: [...(p.season || [])], order: i })),
+    diary: [],
+    checks: {},
+    archived: {},
+  };
+}
+function migrate(s) {
+  const d = defaultState();
+  if (!s || typeof s !== 'object' || !Array.isArray(s.products)) return d;
+  const out = {
+    version: 2,
+    child: Object.assign({}, d.child, s.child || {}),
+    settings: Object.assign({}, d.settings, s.settings || {}),
+    products: s.products.map((p, i) => Object.assign({ emoji: '', note: '', days: null, since: null, frozen: false, season: [], group: 'other', allergen: 'low', minAge: 6, status: 'later' }, p, { order: p.order != null ? p.order : i })),
+    diary: Array.isArray(s.diary) ? s.diary : [],
+    checks: s.checks || {},
+    archived: s.archived || {},
+  };
+  if ((s.version || 1) < 2) {
+    // дата рождения: если её ещё не меняли вручную — 15 мая
+    if (!s.child || !s.child.birthConfirmed) { out.child.birth = DEFAULT_BIRTH; out.child.birthConfirmed = true; }
+    // план ещё не начинали — применяем новый порядок шагов
+    const untouched = !out.diary.length && DEFAULT_PRODUCTS.every(dp => { const p = out.products.find(x => x.id === dp.id); return p && p.status === dp.status; });
+    if (untouched) {
+      out.products.forEach(p => {
+        const i = DEFAULT_PRODUCTS.findIndex(dp => dp.id === p.id);
+        if (i >= 0) { p.order = i; if (DEFAULT_PRODUCTS[i].days && !p.days) p.days = DEFAULT_PRODUCTS[i].days; }
+        else p.order = DEFAULT_PRODUCTS.length + p.order;
+      });
+    }
+  }
+  return out;
+}
+function load() {
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) return migrate(JSON.parse(raw)); } catch (e) { /* ignore */ }
+  return defaultState();
+}
+let storageWarned = false;
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch (e) { if (!storageWarned) { storageWarned = true; toast('Браузер не даёт сохранять данные — используйте «Экспорт» в настройках'); } }
+}
+function normalize() {
+  state.products.sort((a, b) => a.order - b.order).forEach((p, i) => { p.order = i; });
+}
+function commit(msg) { normalize(); save(); renderAll(); if (msg) toast(msg); }
+
+let state = load();
+const prod = id => state.products.find(p => p.id === id);
+const byStatus = s => state.products.filter(p => p.status === s).sort((a, b) => a.order - b.order);
+const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+const names = list => list.map(p => lc(p.name)).join(', ');
+
+/* ============ schedule ============ */
+function minAgeDate(p) { return isISO(state.child.birth) ? addMonths(state.child.birth, p.minAge || 0) : null; }
+
+function buildSchedule() {
+  const s = state.settings, t = todayISO();
+  const items = [];
+  if (s.baseEnabled && state.products.some(p => p.status === 'suspect')) items.push({ kind: 'base', days: clampNum(s.daysBase, 1, 30, 7) });
+  state.products.filter(p => PENDING.includes(p.status)).sort((a, b) => a.order - b.order).forEach(p => {
+    const def = p.status === 'suspect' ? s.daysRetest : s.daysNew;
+    items.push({ kind: p.status === 'suspect' ? 'retest' : 'new', product: p, days: clampNum(p.days || def, 1, 30, 5) });
+  });
+  let cursor = isISO(s.planStart) ? s.planStart : t;
+  items.forEach((it, i) => {
+    let start = cursor;
+    if (it.product) { const md = minAgeDate(it.product); if (md && md > start) { start = md; it.ageShift = true; } }
+    it.start = start;
+    it.end = addDays(start, it.days - 1);
+    let effEnd = it.end;
+    if (i === 0 && start <= t && it.end < t) { it.overdue = true; effEnd = t; }
+    it.effEnd = effEnd;
+    it.state = t < start ? 'future' : (t <= effEnd ? 'current' : 'past');
+    cursor = addDays(effEnd, 1);
+  });
+  return items;
+}
+function kindPill(st) {
+  if (st.kind === 'base') return '<span class="pill k-base">Разгрузка</span>';
+  if (st.kind === 'retest') return '<span class="pill k-retest">Повторная проверка</span>';
+  return '<span class="pill k-new">Новый продукт</span>';
+}
+function stepTitleHtml(st) {
+  if (st.kind === 'base') return '<span class="pn"><span class="em">🌿</span>Разгрузка: только проверенное</span>';
+  return pname(st.product);
+}
+function stepScheme(st) {
+  if (st.kind === 'base') {
+    const ok = names(byStatus('ok')) || '—';
+    const sus = names(byStatus('suspect'));
+    return `Даём только то, что точно безопасно: <b>${esc(ok)}</b>. Временно убираем: <b>${esc(sus)}</b>. Каша — только безмолочная, ничего нового не вводим, записываем в дневник каждый день. Щёчки чистые к концу периода — по одному возвращаем убранное. Покраснение не проходит — дело, скорее всего, не в этих продуктах.`;
+  }
+  if (st.kind === 'retest') return `Все ${daysWord(st.days)} — привычная порция утром или в обед. Остальное меню — только «Ест», ничего нового. Смотрим кожу и стул 48 часов.`;
+  return (SCHEME_NEW[st.product.group] || SCHEME_NEW.other) + ' Остальное меню — без изменений.';
+}
+function firstActions(st, small) {
+  const t = todayISO(), sm = small ? ' sm' : '';
+  if (st.start > t) {
+    if (st.ageShift) return `<span class="small muted">Начнём, когда исполнится ${st.product.minAge} мес.</span>`;
+    return `<button class="btn ghost${sm}" data-action="start-now">Начать сегодня</button>`;
+  }
+  if (st.kind === 'base') return `<button class="btn ok${sm}" data-action="resolve" data-result="ok">✓ Щёчки чистые — дальше</button><button class="btn ghost${sm}" data-action="base-fail">Покраснение не проходит</button>`;
+  return `<button class="btn ok${sm}" data-action="resolve" data-result="ok">✓ Реакции нет</button><button class="btn danger${sm}" data-action="resolve" data-result="reaction">✕ Была реакция</button>`;
+}
+function reactionsInRange(a, b) {
+  const days = diaryByDate();
+  return Object.values(days).filter(d => d.date >= a && d.date <= b && d.reactions.size).sort((x, y) => x.date.localeCompare(y.date));
+}
+function reactionWarn(st) {
+  if (st.state !== 'current') return '';
+  const list = reactionsInRange(st.start, todayISO());
+  if (!list.length) return '';
+  const txt = list.map(d => `${fmtShort(d.date)} — ${[...d.reactions].map(r => REACTIONS[r] ? lc(REACTIONS[r].label) : r).join(', ')}`).join('; ');
+  const tail = st.kind === 'base' ? 'Если на разгрузке покраснения продолжаются — см. «Другие причины» во вкладке «Красные щёчки».' : 'Если связываете это с продуктом — нажмите «Была реакция».';
+  return `<div class="warn">⚠ В дневнике есть реакции за эти дни: ${esc(txt)}. ${tail}</div>`;
+}
+
+/* ============ actions ============ */
+function resolveFirst(result) {
+  const st = buildSchedule()[0]; if (!st) return;
+  const t = todayISO();
+  const next = maxISO(addDays(st.end, 1), t);
+  if (st.kind === 'base') {
+    state.settings.baseEnabled = false; state.settings.planStart = next;
+    return commit('Разгрузка завершена. Дальше — возвращаем продукты по одному.');
+  }
+  const p = st.product;
+  if (result === 'ok') {
+    p.status = 'ok'; p.since = st.start; state.settings.planStart = next;
+    commit(`${p.name} — в рационе ✓`);
+  } else {
+    p.status = 'reaction'; p.reactionDate = t; state.settings.planStart = maxISO(next, addDays(t, 3));
+    commit(`${p.name} исключён. Следующий шаг — когда кожа очистится (не раньше чем через 3 дня).`);
+  }
+}
+function applyStatus(p, status) {
+  const was = p.status;
+  if (status === was) return;
+  if (PENDING.includes(status) && !PENDING.includes(was)) {
+    const orders = state.products.filter(x => x !== p && PENDING.includes(x.status)).map(x => x.order);
+    if (orders.length) p.order = status === 'suspect' ? Math.min(...orders) - 0.5 : Math.max(...orders) + 0.5;
+  }
+  p.status = status;
+  if (status === 'ok' && !p.since) p.since = todayISO();
+  if (status === 'reaction') p.reactionDate = todayISO();
+}
+function setStatus(id, status) {
+  const p = prod(id); if (!p || p.status === status) return;
+  applyStatus(p, status);
+  const msg = {
+    ok: `${p.name}: ест без реакции`,
+    suspect: `${p.name}: на повторную проверку — шаг добавлен в начало плана`,
+    planned: `${p.name}: добавлен в конец плана`,
+    reaction: `${p.name}: исключён`,
+    later: `${p.name}: отложен`,
+  }[status];
+  commit(msg);
+}
+function moveProduct(id, dir) {
+  const pend = state.products.filter(p => PENDING.includes(p.status)).sort((a, b) => a.order - b.order);
+  const i = pend.findIndex(p => p.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= pend.length) return;
+  const tmp = pend[i].order; pend[i].order = pend[j].order; pend[j].order = tmp;
+  commit();
+}
+
+/* ============ diary ============ */
+function newDraft(date) { return { id: null, date: date || todayISO(), foods: [], factors: [], reactions: [], severity: '1', note: '' }; }
+let draft = newDraft();
+
+function diaryByDate() {
+  const m = {};
+  for (const e of state.diary) {
+    if (!isISO(e.date)) continue;
+    const d = m[e.date] || (m[e.date] = { date: e.date, foods: new Set(), factors: new Set(), items: new Set(), reactions: new Set(), notes: [], sev: 0 });
+    (e.foods || []).forEach(f => { d.foods.add(f); d.items.add(f); });
+    (e.factors || []).forEach(f => { d.factors.add(f); d.items.add(f); });
+    (e.reactions || []).forEach(r => d.reactions.add(r));
+    if (e.note) d.notes.push(e.note);
+    d.sev = Math.max(d.sev, Number(e.severity) || 0);
+  }
+  return m;
+}
+function dayReacts(day, filter) {
+  if (!day) return false;
+  for (const r of day.reactions) {
+    if (filter === 'all') return true;
+    if (filter === 'cheeks' && r === 'cheeks') return true;
+    if (filter === 'skin' && REACTIONS[r] && REACTIONS[r].skin) return true;
+  }
+  return false;
+}
+function saveEntry() {
+  if (!isISO(draft.date)) return toast('Укажите дату');
+  if (!draft.foods.length && !draft.reactions.length && !draft.factors.length && !draft.note.trim()) return toast('Отметьте, что малыш ел, или реакцию');
+  const clean = { date: draft.date, foods: [...draft.foods], factors: [...draft.factors], reactions: [...draft.reactions], severity: draft.reactions.length ? draft.severity : '', note: draft.note.trim() };
+  let msg;
+  if (draft.id) {
+    const e = state.diary.find(x => x.id === draft.id);
+    if (e) Object.assign(e, clean);
+    msg = 'Запись обновлена';
+  } else {
+    const ex = state.diary.find(x => x.date === clean.date);
+    if (ex) {
+      ['foods', 'factors', 'reactions'].forEach(k => { ex[k] = [...new Set([...(ex[k] || []), ...clean[k]])]; });
+      ex.severity = String(Math.max(Number(ex.severity) || 0, Number(clean.severity) || 0) || '');
+      if (clean.note) ex.note = ex.note ? `${ex.note}; ${clean.note}` : clean.note;
+      msg = `Добавлено к записи за ${fmtD(clean.date)}`;
+    } else {
+      state.diary.push(Object.assign({ id: uid() }, clean));
+      msg = 'Запись сохранена';
+    }
+  }
+  const saved = clean.date, t = todayISO();
+  draft = newDraft(saved < t ? addDays(saved, 1) : t);
+  commit(msg);
+}
+function loadEntry(id) {
+  const e = state.diary.find(x => x.id === id); if (!e) return;
+  draft = { id: e.id, date: e.date, foods: [...(e.foods || [])], factors: [...(e.factors || [])], reactions: [...(e.reactions || [])], severity: e.severity || '1', note: e.note || '' };
+}
+function copyLast() {
+  const prev = [...state.diary].filter(e => (e.foods || []).length && e.date <= draft.date && e.id !== draft.id).sort((a, b) => b.date.localeCompare(a.date))[0]
+    || [...state.diary].filter(e => (e.foods || []).length).sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!prev) return toast('Пока нет прошлых записей');
+  draft.foods = prev.foods.filter(f => prod(f));
+  toast(`Скопировано меню за ${fmtD(prev.date)}`);
+}
+
+/* ============ analysis ============ */
+function itemLabel(id) {
+  if (FACTORS[id]) return { emoji: FACTORS[id].emoji, name: FACTORS[id].name, factor: true };
+  const p = prod(id);
+  if (p) return { emoji: p.emoji || '•', name: p.name, p };
+  return { emoji: '•', name: (state.archived && state.archived[id]) || 'Удалённый продукт' };
+}
+function analyze() {
+  const byDate = diaryByDate();
+  const dates = Object.keys(byDate).sort();
+  const W = clampNum(state.settings.windowDays, 1, 3, 2);
+  const filter = state.settings.reactFilter || 'skin';
+  const react = d => dayReacts(byDate[d], filter);
+  const reactDates = dates.filter(react);
+  // «под воздействием» в день D — продукт был в меню в D или в предыдущие W-1 дней
+  const exposed = (id, D) => { for (let k = 0; k < W; k++) { const dd = byDate[addDays(D, -k)]; if (dd && dd.items.has(id)) return true; } return false; };
+  const items = new Set();
+  dates.forEach(d => byDate[d].items.forEach(x => items.add(x)));
+  const rows = [];
+  for (const id of items) {
+    let a = 0, n1 = 0, c = 0, n0 = 0, eaten = 0;
+    for (const D of dates) {
+      if (byDate[D].items.has(id)) eaten++;
+      const r = react(D);
+      if (exposed(id, D)) { n1++; if (r) a++; } else { n0++; if (r) c++; }
+    }
+    const r1 = n1 ? a / n1 : 0, r0 = n0 ? c / n0 : null;
+    let verdict;
+    if (!reactDates.length) verdict = 'none';
+    else if (n0 === 0) verdict = 'always';
+    else if (eaten < 2) verdict = 'few';
+    else {
+      const diff = r1 - r0;
+      if ((diff >= 0.4 && a >= 2) || (a === reactDates.length && a >= 2 && r0 <= 0.15)) verdict = 'high';
+      else if (diff >= 0.2 && a >= 1) verdict = 'mid';
+      else if (diff <= 0.05 && eaten >= 3) verdict = 'low';
+      else verdict = 'unclear';
+    }
+    rows.push({ id, a, n1, c, n0, r1, r0, eaten, cover: a, verdict, diff: r0 == null ? 0 : r1 - r0 });
+  }
+  rows.sort((x, y) => VERDICT_RANK[y.verdict] - VERDICT_RANK[x.verdict] || y.diff - x.diff || y.cover - x.cover || y.eaten - x.eaten);
+  return { byDate, dates, reactDates, rows, W, filter, react };
+}
+
+/* ============ small renderers ============ */
+function pname(p) { return `<span class="pn"><span class="em">${esc(p.emoji || '•')}</span>${esc(p.name)}</span>`; }
+function statusPill(s) { const S = STATUS[s] || STATUS.later; return `<span class="pill st-${s}">${S.icon} ${S.short}</span>`; }
+function allergenDots(a) {
+  const n = { low: 1, mid: 2, high: 3 }[a] || 1;
+  return `<span class="adots a-${a}" title="Аллергенность: ${ALLERGEN[a] || ''}">${'●'.repeat(n)}${'○'.repeat(3 - n)}<span>${ALLERGEN[a] || ''}</span></span>`;
+}
+function seasonBadge(p, m) {
+  const s = p.season || [];
+  if (s.length >= 12) return '<span class="small muted">круглый год</span>';
+  if (s.includes(m)) return '<span class="pill st-ok">в сезоне</span>';
+  if (p.frozen) return '<span class="pill st-planned">заморозка / баночка</span>';
+  if (!s.length) return '<span class="small muted">—</span>';
+  return `<span class="small muted">не сезон</span>`;
+}
+function stat(k, v, d, tone, txt) {
+  return `<div class="card stat ${tone || ''}"><div class="k">${k}</div><div class="v${txt ? ' txt' : ''}">${v}</div><div class="d">${d || ''}</div></div>`;
+}
+function chipGroup(title, list, cls) {
+  const inner = list.length ? list.map(p => `<span class="pill ${cls}">${esc(p.emoji)} ${esc(p.name)}</span>`).join('') : '<span class="small muted">—</span>';
+  return `<div class="cg"><div class="flabel">${title}</div><div class="chips">${inner}</div></div>`;
+}
+
+/* ============ hero ============ */
+function renderHero() {
+  const t = todayISO(), a = ageAt(state.child.birth, t), m = curMonth();
+  $('#heroSub').innerHTML = `${esc(state.child.name || 'Малыш')} · ${a ? fmtAge(a) : 'возраст не указан'} · сегодня ${fmtD(t)}`;
+  const warn = state.child.birthConfirmed ? '' : '<button class="hero-warn no-print" data-action="go" data-tab="settings">⚠ Уточните дату рождения</button>';
+  $('#heroMeta').innerHTML = `${warn}<span class="tag">${m === 12 || m <= 2 ? '❄️' : m <= 5 ? '🌱' : m <= 8 ? '☀️' : '🍂'} ${seasonName(m)} · ${MONTHS_NOM[m - 1]}</span><span class="tag">💾 сохраняется в браузере</span>`;
+}
+
+/* ============ overview ============ */
+function nowCard(sched) {
+  if (!sched.length) {
+    return `<div class="card now"><span class="eyebrow">План</span><h2 class="now-title">Все шаги пройдены 🎉</h2><p class="note">Подозреваемых и новых продуктов в плане нет. Добавьте продукты во вкладке «Продукты» — план пересчитается сам.</p><div class="btn-row"><button class="btn ok" data-action="go" data-tab="products">Добавить продукт</button></div></div>`;
+  }
+  const st = sched[0], t = todayISO();
+  let head, prog = '';
+  if (st.state === 'current') {
+    if (st.overdue) head = 'Пора отметить результат';
+    else {
+      const day = Math.min(st.days, daysBetween(st.start, t) + 1);
+      head = `Сейчас · день ${day} из ${st.days}`;
+      prog = `<div class="progress" aria-hidden="true"><div style="width:${Math.round(day / st.days * 100)}%"></div></div>`;
+    }
+  } else head = `Следующий шаг · с ${fmtD(st.start)}`;
+  const note = st.product && st.product.note ? `<p class="note">💡 ${esc(st.product.note)}</p>` : '';
+  const next = sched.slice(1, 4).map(s => `<b>${esc(s.product.emoji)} ${esc(lc(s.product.name))}</b> с ${fmtShort(s.start)}`).join(' → ');
+  return `<div class="card now">
+    <div class="now-head"><span class="eyebrow">${head}</span>${kindPill(st)}</div>
+    <h2 class="now-title">${st.kind === 'base' ? '🌿 Разгрузка' : esc(st.product.emoji) + ' ' + esc(st.product.name)}</h2>
+    <div class="muted">${fmtRange(st.start, st.end)} · ${daysWord(st.days)}${st.overdue ? ' · срок прошёл, продолжаем до отметки' : ''}</div>
+    ${prog}
+    ${reactionWarn(st)}
+    <div class="scheme">${stepScheme(st)}</div>
+    ${note}
+    <div class="btn-row">${firstActions(st, false)}</div>
+    ${next ? `<div class="next-list">Дальше: ${next} <button class="link" data-action="go" data-tab="plan">весь план →</button></div>` : ''}
+  </div>`;
+}
+function renderRecs() {
+  const s = state.settings;
+  const ok = byStatus('ok'), sus = byStatus('suspect');
+  const first = sus.length
+    ? `<li><b>Сначала находим виновника, потом идём дальше.</b> Когда много продуктов вводят быстро или смешивают в одной тарелке, понять, на что реакция, невозможно. Поэтому план начинается с <b>разгрузки на ${daysWord(s.daysBase)}</b> — только ${esc(names(ok))}. Затем по одному возвращаем ${esc(names(sus))} — по ${daysWord(s.daysRetest)} на каждый, от менее вероятного к более вероятному.</li>`
+    : `<li><b>Подозреваемых сейчас нет.</b> Продолжаем вводить новое по плану: один продукт за раз и дневник каждый день. Если щёчки снова покраснеют — во вкладке «Продукты» поставьте подозрительному продукту статус «Подозрение», и он встанет на проверку первым.</li>`;
+  return `<ol class="recs">
+    ${first}
+    <li><b>Кто вероятнее всего даёт красные щёчки (из того, что малыш уже ест):</b> морковь (высокая аллергенность) → банан, тыква, картофель → яблоко, особенно красное. Низкий риск: кабачок, брокколи, цветная капуста, груша, рис. <b>Проверьте рисовую кашу:</b> если она «молочная», в ней белок коровьего молока — одна из самых частых причин.</li>
+    <li><b>Мясо — первым шагом после разгрузки.</b> К 6–7 месяцам запасы железа, полученные до рождения, заканчиваются. Поэтому сразу после разгрузки — индейка, а между проверками — гречка, кролик и говядина: они дают железо.</li>
+    <li><b>Новый продукт — раз в ${daysWord(s.daysNew)},</b> утром или в обед (чтобы до вечера видеть реакцию), с 1 ч. л., удваивая порцию. Только монопюре без соли и сахара. Не вводим новое, когда малыш болеет, и за 2–3 дня до и после прививки.</li>
+    <li><b>Дневник — каждый день, даже если всё чисто.</b> «Спокойные» дни так же важны, как дни с реакцией: только сравнение показывает виновника. Вкладка «Красные щёчки» считает это автоматически.</li>
+    <li><b>Зимой щёки краснеют не только от еды:</b> мороз и ветер, сухой воздух от батарей, слюни при прорезывании зубов, пюре на коже. Отмечайте это в дневнике — анализ проверит и эти причины.</li>
+    <li><b>Сезонность.</b> Из свежего зимой — тыква, морковь, картофель, капуста, яблоки и груши зимних сортов. Кабачок, брокколи и цветную капусту лучше брать шоковой заморозки или в баночках для детского питания. Хурма, мандарины, гранат и киви — после года и позже.</li>
+  </ol>`;
+}
+function renderOverview() {
+  const sched = buildSchedule();
+  const ok = byStatus('ok'), sus = byStatus('suspect'), pl = byStatus('planned'), rx = byStatus('reaction');
+  const days = diaryByDate(), dn = Object.keys(days).length;
+  const rn = Object.values(days).filter(d => d.reactions.size).length;
+  const nextNew = sched.find(s => s.kind === 'new');
+  $('#overview').innerHTML = `
+    <div class="grid stats">
+      ${stat('Ест без реакции', ok.length, plural(ok.length, 'продукт', 'продукта', 'продуктов'), 'ok')}
+      ${stat('Под подозрением', sus.length, sus.length ? 'проверяем по одному' : 'нет — отлично', 'sus')}
+      ${stat('Новых в плане', pl.length, nextNew ? `ближайший: ${esc(lc(nextNew.product.name))}, с ${fmtShort(nextNew.start)}` : '—', 'pln')}
+      ${stat('Дневник', dn, dn ? `${plural(dn, 'день', 'дня', 'дней')} записано, с реакцией — ${rn}` : 'начните сегодня', 'rx')}
+    </div>
+    <div class="grid two">
+      ${nowCard(sched)}
+      <div class="card">
+        <h2>Рацион сейчас</h2>
+        ${chipGroup('Ест без реакции', ok, 'st-ok')}
+        ${chipGroup('Временно убираем и проверяем', sus, 'st-suspect')}
+        ${rx.length ? chipGroup('Исключены после реакции', rx, 'st-reaction') : ''}
+        <div class="btn-row"><button class="btn ok" data-action="quick-diary">📓 Записать сегодня</button><button class="btn ghost" data-action="go" data-tab="analysis">🔍 Анализ щёчек</button></div>
+      </div>
+    </div>
+    <div class="card"><h2>Рекомендации</h2>${renderRecs()}</div>`;
+}
+
+/* ============ plan ============ */
+function renderPlan() {
+  const s = state.settings, sched = buildSchedule();
+  const pendSteps = sched.filter(x => x.product);
+  const last = sched[sched.length - 1];
+  const endAge = last ? ageAt(state.child.birth, last.end) : null;
+  const rows = sched.map((st, i) => {
+    const p = st.product;
+    const a = ageAt(state.child.birth, st.start);
+    let badge = '';
+    if (st.state === 'current') badge = st.overdue ? '<div class="tags"><span class="pill k-base">⏰ отметьте результат</span></div>' : '<div class="tags"><span class="pill st-ok">● сейчас</span></div>';
+    const shift = st.ageShift ? `<div class="small muted" style="margin-top:4px">⏳ по возрасту — с ${p.minAge} мес.</div>` : '';
+    const tags = `<div class="tags">${kindPill(st)}${p ? allergenDots(p.allergen) : ''}</div>`;
+    const note = p && p.note ? `<div class="small muted" style="margin-top:6px">💡 ${esc(p.note)}</div>` : '';
+    let acts = i === 0 ? firstActions(st, true) : '';
+    if (p) {
+      const j = pendSteps.indexOf(st);
+      acts += `<button class="icon-btn" title="Раньше" data-action="move" data-id="${p.id}" data-dir="-1" ${j === 0 ? 'disabled' : ''}>↑</button>`
+        + `<button class="icon-btn" title="Позже" data-action="move" data-id="${p.id}" data-dir="1" ${j === pendSteps.length - 1 ? 'disabled' : ''}>↓</button>`
+        + `<button class="icon-btn" title="Отложить — убрать из плана" data-action="set-status" data-status="later" data-id="${p.id}">⏸</button>`
+        + `<button class="icon-btn" title="Изменить продукт" data-action="edit-product" data-id="${p.id}">✎</button>`;
+    }
+    return `<tr class="${st.state}">
+      <td class="num">${i + 1}</td>
+      <td style="white-space:nowrap"><b>${fmtRange(st.start, st.end)}</b><div class="small muted">${daysWord(st.days)}${a ? ` · ${a.m} мес.` : ''}</div>${badge}</td>
+      <td>${stepTitleHtml(st)}${tags}${shift}</td>
+      <td class="scheme-cell">${stepScheme(st)}${note}</td>
+      <td><div class="acts">${acts}</div></td>
+    </tr>`;
+  }).join('');
+
+  const rx = byStatus('reaction'), later = byStatus('later'), ok = byStatus('ok');
+  const offList = (list, btn) => list.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)">
+      <div>${pname(p)}${p.reactionDate ? `<div class="small muted">реакция ${fmtD(p.reactionDate)}</div>` : ''}</div>${btn(p)}</div>`).join('');
+
+  $('#plan').innerHTML = `
+    <div class="card">
+      <div class="form-head"><h2>План ввода продуктов</h2><div class="btn-row" style="margin:0"><button class="btn ghost sm" data-action="add-product">＋ Продукт</button><button class="btn ghost sm" data-action="print">🖨 Печать</button></div></div>
+      <p class="lead" style="margin-top:10px">${sched.length ? `${sched.length} ${plural(sched.length, 'шаг', 'шага', 'шагов')}: с ${fmtD(sched[0].start)} по ${fmtD(last.end)}${endAge ? ` (к концу плана малышу будет ${fmtAge(endAge)})` : ''}.` : 'В плане пока нет шагов.'} Порядок меняйте стрелками, результат шага отмечайте кнопками — следующие даты пересчитаются автоматически.</p>
+      <div class="form-grid no-print" style="margin-bottom:6px">
+        <label class="f">Начало ближайшего шага<input type="date" data-setting="planStart" value="${esc(s.planStart)}"></label>
+        <label class="f">Новый продукт, дней<input type="number" min="1" max="21" data-setting="daysNew" value="${s.daysNew}"></label>
+        <label class="f">Проверка подозреваемого, дней<input type="number" min="1" max="14" data-setting="daysRetest" value="${s.daysRetest}"></label>
+        <label class="f">Разгрузка, дней<input type="number" min="1" max="21" data-setting="daysBase" value="${s.daysBase}"></label>
+      </div>
+      <label class="check no-print" style="margin:10px 0 6px"><input type="checkbox" data-setting="baseEnabled" ${s.baseEnabled ? 'checked' : ''}> Начинать с разгрузки, если есть продукты «под подозрением»</label>
+      ${sched.length ? `<div class="table-wrap"><table class="plan-table">
+        <thead><tr><th>№</th><th>Даты</th><th>Что делаем</th><th>Как давать</th><th></th></tr></thead>
+        <tbody>${rows}</tbody></table></div>` : ''}
+    </div>
+    <div class="grid two">
+      <div class="card"><h2>Вне плана</h2>
+        ${rx.length ? `<h3 style="margin-top:4px">Исключены после реакции</h3><p class="small muted">Повторить можно не раньше чем через 1–2 месяца, начиная с крошечной порции, — лучше после разговора с педиатром.</p>${offList(rx, p => `<button class="btn ghost sm" data-action="set-status" data-status="suspect" data-id="${p.id}">Вернуть на проверку</button>`)}` : ''}
+        ${later.length ? `<h3 style="margin-top:16px">Отложены</h3>${offList(later, p => `<button class="btn ghost sm" data-action="set-status" data-status="planned" data-id="${p.id}">В план</button>`)}` : ''}
+        ${!rx.length && !later.length ? '<p class="muted">Здесь появятся отложенные продукты и те, на которые была реакция.</p>' : ''}
+      </div>
+      <div class="card"><h2>Уже в рационе</h2>${chipGroup('Ест без реакции', ok, 'st-ok')}
+        <p class="small muted">Каждый следующий шаг идёт на фоне этих продуктов. Чтобы что-то перепроверить, поставьте ему статус «Подозрение» во вкладке «Продукты».</p></div>
+    </div>`;
+}
+
+/* ============ diary ============ */
+function renderDiaryForm() {
+  const sched = buildSchedule();
+  const cur = sched[0] && sched[0].state === 'current' && sched[0].product ? sched[0].product : null;
+  const list = state.products.filter(p => ui.showAllFoods || p.status === 'ok' || (cur && p.id === cur.id) || draft.foods.includes(p.id))
+    .sort((a, b) => (STATUS_RANK[a.status] - STATUS_RANK[b.status]) || (a.order - b.order));
+  const foodChips = list.map(p => {
+    const on = draft.foods.includes(p.id);
+    const extra = cur && p.id === cur.id ? '<span class="new">вводим сейчас</span>' : (p.status !== 'ok' ? `<span class="st">· ${STATUS[p.status].short.toLowerCase()}</span>` : '');
+    return `<button type="button" class="chip ${on ? 'on' : ''}" data-action="toggle-food" data-id="${p.id}">${esc(p.emoji)} ${esc(p.name)} ${extra}</button>`;
+  }).join('');
+  const reactChips = `<button type="button" class="chip none ${draft.reactions.length ? '' : 'on'}" data-action="no-reaction">🙂 Нет реакции</button>`
+    + Object.entries(REACTIONS).map(([k, r]) => `<button type="button" class="chip rx ${draft.reactions.includes(k) ? 'on' : ''}" data-action="toggle-reaction" data-id="${k}">${esc(r.label)}</button>`).join('');
+  const factorChips = Object.entries(FACTORS).map(([k, f]) => `<button type="button" class="chip fx ${draft.factors.includes(k) ? 'on' : ''}" data-action="toggle-factor" data-id="${k}">${f.emoji} ${esc(f.name)}</button>`).join('');
+  $('#diaryForm').innerHTML = `
+    <div class="card">
+      <div class="form-head"><h2>${draft.id ? '✎ Редактирование записи' : 'Новая запись'}</h2>
+        <input type="date" id="dDate" value="${esc(draft.date)}" max="${todayISO()}"></div>
+      <p class="small muted" style="margin-top:6px">Записывайте каждый день, даже когда всё спокойно. Если за день уже есть запись, новая добавится к ней.</p>
+      <div class="field"><div class="flabel">Что ел(а) в этот день
+        <button type="button" class="link" data-action="copy-last">↺ как в прошлый раз</button>
+        <button type="button" class="link" data-action="toggle-allfoods">${ui.showAllFoods ? 'только введённые' : 'показать все продукты'}</button></div>
+        <div class="chips">${foodChips || '<span class="small muted">Нет продуктов со статусом «Ест»</span>'}</div></div>
+      <div class="field"><div class="flabel">Реакция</div><div class="chips">${reactChips}</div>
+        ${draft.reactions.length ? `<div style="margin-top:10px"><label class="f" style="max-width:240px">Насколько выражена<select id="dSev">
+          <option value="1" ${draft.severity === '1' ? 'selected' : ''}>слабо</option>
+          <option value="2" ${draft.severity === '2' ? 'selected' : ''}>заметно</option>
+          <option value="3" ${draft.severity === '3' ? 'selected' : ''}>сильно</option></select></label></div>` : ''}
+      </div>
+      <div class="field"><div class="flabel">Обстоятельства — их анализ тоже проверит как возможную причину</div><div class="chips">${factorChips}</div></div>
+      <div class="field"><div class="flabel">Заметка</div>
+        <textarea id="dNote" placeholder="Например: щёчки покраснели через 2 часа после обеда; мама ела творог; гуляли при −12°">${esc(draft.note)}</textarea></div>
+      <div class="btn-row"><button class="btn ok" data-action="save-entry">${draft.id ? 'Сохранить изменения' : 'Сохранить запись'}</button>
+        <button class="btn ghost" data-action="clear-entry">${draft.id ? 'Отмена' : 'Очистить'}</button></div>
+    </div>`;
+}
+function renderDiaryList() {
+  const list = [...state.diary].sort((a, b) => b.date.localeCompare(a.date));
+  if (!list.length) {
+    $('#diaryList').innerHTML = `<div class="card empty"><div class="big">📓</div><h2>Записей пока нет</h2><p class="muted">Отметьте выше, что малыш ел сегодня и была ли реакция. Через 7–10 дней записей во вкладке «Красные щёчки» появится рейтинг подозреваемых.</p></div>`;
+    return;
+  }
+  const rows = list.map(e => {
+    const foods = (e.foods || []).map(id => { const l = itemLabel(id); return `<span class="mini">${esc(l.emoji)} ${esc(l.name)}</span>`; }).join('');
+    const fx = (e.factors || []).map(id => { const l = itemLabel(id); return `<span class="mini fx">${esc(l.emoji)} ${esc(l.name)}</span>`; }).join('');
+    const sev = { 1: 'слабо', 2: 'заметно', 3: 'сильно' }[e.severity] || '';
+    const rx = (e.reactions || []).length ? e.reactions.map(r => `<span class="mini rx">${esc(REACTIONS[r] ? REACTIONS[r].label : r)}</span>`).join('') + (sev ? `<div class="small muted">${sev}</div>` : '') : '<span class="small muted">нет</span>';
+    return `<tr class="${(e.reactions || []).length ? 'rxrow' : ''}">
+      <td style="white-space:nowrap"><b>${fmtD(e.date)}</b><div class="small muted">${WD[fromISO(e.date).getDay()]}</div></td>
+      <td>${foods || '<span class="small muted">—</span>'}</td><td>${rx}</td><td>${fx || '<span class="small muted">—</span>'}</td>
+      <td class="small" style="max-width:260px">${esc(e.note || '')}</td>
+      <td><div class="acts"><button class="icon-btn" title="Изменить" data-action="edit-entry" data-id="${e.id}">✎</button><button class="icon-btn" title="Удалить" data-action="del-entry" data-id="${e.id}">🗑</button></div></td></tr>`;
+  }).join('');
+  $('#diaryList').innerHTML = `<div class="card"><h2>Записи <span class="small muted" style="font-weight:400">· ${list.length}</span></h2>
+    <div class="table-wrap"><table style="min-width:820px"><thead><tr><th>Дата</th><th>Ел(а)</th><th>Реакция</th><th>Обстоятельства</th><th>Заметка</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ============ analysis ============ */
+function renderCauses() {
+  const feeding = state.child.feeding || 'unknown';
+  const list = CAUSES.filter(c => !c.when || c.when.includes(feeding));
+  return `<div class="card" id="causes"><h2>Другие причины красных щёк — проверьте и отметьте</h2>
+    <p class="lead">Если на разгрузке покраснение не уходит, причина, скорее всего, не в прикорме. Отмечайте то, что уже исключили.</p>
+    <div class="causes">${list.map(c => `<label class="cause ${state.checks[c.id] ? 'done' : ''}">
+      <input type="checkbox" data-action="toggle-check" data-id="${c.id}" ${state.checks[c.id] ? 'checked' : ''}>
+      <div><div class="ct">${esc(c.t)}</div><div class="cd">${esc(c.d)}</div><div class="tipline">→ ${esc(c.tip)}</div></div></label>`).join('')}</div></div>`;
+}
+function renderMatrix(an) {
+  const end = an.dates[an.dates.length - 1];
+  const start = maxISO(an.dates[0], addDays(end, -27));
+  const cols = [];
+  for (let d = start; d <= end; d = addDays(d, 1)) cols.push(d);
+  const visible = new Set();
+  cols.forEach(d => { const day = an.byDate[d]; if (day) day.items.forEach(x => visible.add(x)); });
+  const rows = an.rows.filter(r => visible.has(r.id)).slice(0, 22);
+  const head = cols.map(d => { const dt = fromISO(d); return `<th class="${an.react(d) ? 'rx' : ''}">${dt.getDate()}<div class="wd">${WD[dt.getDay()]}</div></th>`; }).join('');
+  const rxRow = cols.map(d => {
+    const day = an.byDate[d];
+    if (!day) return `<td class="nr" data-tip="${fmtD(d)}: нет записи"></td>`;
+    if (an.react(d)) {
+      const txt = [...day.reactions].map(r => REACTIONS[r] ? lc(REACTIONS[r].label) : r).join(', ');
+      return `<td class="rx" data-tip="${esc(fmtD(d) + ': ' + txt)}"><span class="dot"></span></td>`;
+    }
+    const other = day.reactions.size ? ` (${[...day.reactions].map(r => REACTIONS[r] ? lc(REACTIONS[r].label) : r).join(', ')} — не учитывается)` : '';
+    return `<td data-tip="${esc(fmtD(d) + ': без реакции' + other)}"><span class="dash"></span></td>`;
+  }).join('');
+  const body = rows.map(r => {
+    const l = itemLabel(r.id);
+    const cells = cols.map(d => {
+      const day = an.byDate[d], rx = an.react(d) ? 'rx' : '';
+      if (!day) return `<td class="nr ${rx}"></td>`;
+      const has = day.items.has(r.id);
+      return `<td class="${rx}" data-tip="${esc(`${fmtD(d)}: ${l.name} — ${has ? (l.factor ? 'было' : 'был в меню') : (l.factor ? 'не было' : 'не было в меню')}`)}">${has ? '<span class="cell"></span>' : ''}</td>`;
+    }).join('');
+    return `<tr><td class="mx-name">${esc(l.emoji)} ${esc(l.name)}</td>${cells}</tr>`;
+  }).join('');
+  return `<div class="card"><h2>Карта дневника <span class="small muted" style="font-weight:400">· последние ${daysWord(cols.length)}</span></h2>
+    <p class="lead">Ищите строку, у которой квадратики стоят в «красных» столбцах (дни с реакцией) или за день до них — и почти не стоят в остальные дни.</p>
+    <div class="legend"><span><i style="background:var(--eat)"></i>был в меню / было</span><span><i style="background:var(--rx);border-radius:50%"></i>реакция</span><span><i style="background:var(--rx-tint);border:1px solid #F1C7C0"></i>день с реакцией</span><span><i style="background-image:repeating-linear-gradient(135deg,transparent 0 3px,#D9CFC2 3px 4px);border:1px solid var(--line)"></i>нет записи</span></div>
+    <div class="mx-wrap"><table class="mx"><thead><tr><th class="mx-name"></th>${head}</tr></thead>
+      <tbody><tr class="rx-row"><td class="mx-name">Реакция</td>${rxRow}</tr><tr class="gap"><td class="mx-name"></td>${cols.map(() => '<td></td>').join('')}</tr>${body}</tbody></table></div></div>`;
+}
+function renderAnalysis() {
+  const s = state.settings, an = analyze();
+  const controls = `<div class="card"><h2>Ищем, от чего красные щёчки</h2>
+    <p class="lead">Страница сравнивает дни, когда продукт был в меню, с днями без него: насколько чаще после него появлялась реакция. Чем больше записей — и «спокойных» дней тоже, — тем точнее вывод. Это подсказка для вас и педиатра, а не диагноз.</p>
+    <div class="form-grid">
+      <label class="f">Реакция связана с едой, если появилась<select data-setting="windowDays">
+        <option value="1" ${s.windowDays == 1 ? 'selected' : ''}>в тот же день</option>
+        <option value="2" ${s.windowDays == 2 ? 'selected' : ''}>в тот же или на следующий день</option>
+        <option value="3" ${s.windowDays == 3 ? 'selected' : ''}>в течение 2 суток после</option></select></label>
+      <label class="f">Какие реакции учитывать<select data-setting="reactFilter">
+        <option value="skin" ${s.reactFilter === 'skin' ? 'selected' : ''}>кожа: щёчки, сыпь, сухость</option>
+        <option value="cheeks" ${s.reactFilter === 'cheeks' ? 'selected' : ''}>только красные щёчки</option>
+        <option value="all" ${s.reactFilter === 'all' ? 'selected' : ''}>любые, включая стул и газы</option></select></label>
+    </div></div>`;
+  if (!an.dates.length) {
+    $('#analysis').innerHTML = controls + `<div class="card empty"><div class="big">🔍</div><h2>Пока нечего анализировать</h2>
+      <p class="muted">Отмечайте в дневнике, что малыш ел и были ли красные щёчки. Через 7–10 дней здесь появится рейтинг подозреваемых и карта дневника.</p>
+      <div class="btn-row" style="justify-content:center"><button class="btn ok" data-action="quick-diary">📓 Записать сегодня</button></div></div>` + renderCauses();
+    return;
+  }
+  const n = an.dates.length, r = an.reactDates.length;
+  const top = an.rows.find(x => x.verdict === 'high') || an.rows.find(x => x.verdict === 'mid');
+  const topL = top ? itemLabel(top.id) : null;
+  const stats = `<div class="grid stats">
+    ${stat('Дней в дневнике', n, `${fmtShort(an.dates[0])} — ${fmtShort(an.dates[n - 1])}`, 'eat')}
+    ${stat('Дней с реакцией', r, n ? `${Math.round(r / n * 100)}% записанных дней` : '', 'rx')}
+    ${stat('Главный подозреваемый', topL ? `${esc(topL.emoji)} ${esc(topL.name)}` : '—', top ? `был в меню перед ${top.a} из ${r} дней с реакцией` : (r ? 'пока не выделяется' : 'реакций не было'), 'sus', true)}
+  </div>`;
+  const hint = n < 7 ? `<div class="info">ℹ Записано ${daysWord(n)} — для уверенных выводов нужно хотя бы 7–10 дней, включая дни без реакции.</div>` : '';
+  let ranking;
+  if (!r) {
+    ranking = `<div class="card empty"><div class="big">🌤</div><h2>За записанные дни реакций не было</h2><p class="muted">Отлично! Продолжайте записи — если щёчки покраснеют, здесь станет видно, после чего.</p></div>`;
+  } else {
+    const mainRows = an.rows.filter(x => !['none', 'always', 'few'].includes(x.verdict));
+    const alwaysRows = an.rows.filter(x => x.verdict === 'always'), fewRows = an.rows.filter(x => x.verdict === 'few');
+    const miniList = list => list.map(x => { const l = itemLabel(x.id); return `<span class="mini">${esc(l.emoji)} ${esc(l.name)}</span>`; }).join('');
+    const rows = mainRows.slice(0, 16).map(x => {
+      const l = itemLabel(x.id), v = VERDICT[x.verdict];
+      const p1 = Math.round(x.r1 * 100), p0 = x.r0 == null ? null : Math.round(x.r0 * 100);
+      let action = '';
+      if (l.p && (x.verdict === 'high' || x.verdict === 'mid')) {
+        if (l.p.status === 'ok') action = `<button class="btn ghost sm" data-action="set-status" data-status="suspect" data-id="${l.p.id}">Убрать и перепроверить</button>`;
+        else if (l.p.status === 'suspect') action = '<span class="small muted">уже стоит на проверке в плане</span>';
+      }
+      const hintTxt = l.factor && (x.verdict === 'high' || x.verdict === 'mid') ? 'Похоже, дело может быть не в еде, а в этом обстоятельстве.' : v.hint;
+      return `<div class="rk-row">
+        <div class="rk-name"><span class="pn"><span class="em">${esc(l.emoji)}</span>${esc(l.name)}</span>
+          <span class="pill ${v.cls}">${v.icon} ${v.label}</span><span class="rk-hint">${hintTxt}</span>${action}</div>
+        <div>
+          <div class="bar-line" data-tip="${esc(`${l.name}: ${daysWord(x.n1)} ${an.W > 1 ? 'в меню в этот день или незадолго до него' : 'в меню'}, из них с реакцией — ${x.a}`)}"><span class="bl">с ним</span><div class="track"><div class="fill f1" style="width:${p1}%"></div></div><span class="bv">${p1}% · ${x.a} из ${x.n1}</span></div>
+          <div class="bar-line" data-tip="${esc(p0 == null ? 'Дней без него не было' : `Без него: ${daysWord(x.n0)}, из них с реакцией — ${x.c}`)}"><span class="bl">без него</span><div class="track">${p0 == null ? '' : `<div class="fill f0" style="width:${p0}%"></div>`}</div><span class="bv">${p0 == null ? 'ни одного дня' : `${p0}% · ${x.c} из ${x.n0}`}</span></div>
+        </div></div>`;
+    }).join('');
+    ranking = `<div class="card"><h2>Рейтинг подозреваемых</h2>
+      <p class="lead">Полоски — доля дней с реакцией: среди дней «с ним» (продукт или обстоятельство было в этот день${an.W > 1 ? ' или накануне' : ''} — см. настройку выше) и среди дней «без него». Чем больше разрыв, тем сильнее подозрение.</p>
+      <div class="legend"><span><i style="background:var(--eat)"></i>дни с ним</span><span><i style="background:var(--noeat)"></i>дни без него</span></div>
+      ${rows || '<p class="muted">Пока ни один продукт не выделяется: нужны дни и с ним, и без него.</p>'}
+      ${alwaysRows.length ? `<div class="rk-foot"><b>↻ Были в меню каждый день или через день — сравнить не с чем:</b><div class="chips">${miniList(alwaysRows)}</div><div class="small muted">Чтобы оценить их, нужны дни без них — для этого и нужна разгрузка в начале плана.</div></div>` : ''}
+      ${fewRows.length ? `<div class="rk-foot"><b>… Мало данных (меньше двух дней в меню):</b><div class="chips">${miniList(fewRows)}</div></div>` : ''}</div>`;
+  }
+  $('#analysis').innerHTML = controls + stats + hint + ranking + renderMatrix(an) + renderCauses();
+}
+
+/* ============ products ============ */
+function renderProducts() {
+  const f = ui.prodFilter, m = curMonth();
+  const counts = { all: state.products.length };
+  Object.keys(STATUS).forEach(k => { counts[k] = state.products.filter(p => p.status === k).length; });
+  const filters = [['all', 'Все'], ['ok', 'Ест'], ['suspect', 'Подозрение'], ['planned', 'В плане'], ['reaction', 'Реакция'], ['later', 'Позже']]
+    .map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-action="filter-products" data-filter="${k}">${l} · ${counts[k] || 0}</button>`).join('');
+  const list = state.products.filter(p => f === 'all' || p.status === f).sort((a, b) => (STATUS_RANK[a.status] - STATUS_RANK[b.status]) || (a.order - b.order));
+  const rows = list.map(p => `<tr>
+      <td>${pname(p)}${p.note ? `<div class="prod-note">${esc(p.note)}</div>` : ''}</td>
+      <td>${GROUPS[p.group] || '—'}</td>
+      <td>${allergenDots(p.allergen)}</td>
+      <td style="white-space:nowrap">с ${p.minAge} мес.</td>
+      <td>${seasonBadge(p, m)}</td>
+      <td><select data-role="status" data-id="${p.id}">${Object.entries(STATUS).map(([k, s]) => `<option value="${k}" ${p.status === k ? 'selected' : ''}>${s.icon} ${s.short}</option>`).join('')}</select>
+        ${p.status === 'ok' && p.since ? `<div class="small muted">с ${fmtShort(p.since)}</div>` : ''}</td>
+      <td><button class="icon-btn" title="Изменить" data-action="edit-product" data-id="${p.id}">✎</button></td></tr>`).join('');
+  $('#products').innerHTML = `<div class="card">
+    <div class="form-head"><h2>Продукты</h2><button class="btn ok sm" data-action="add-product">＋ Добавить продукт</button></div>
+    <p class="lead" style="margin-top:10px">Меняйте статус — план пересчитается сам. «Подозрение» ставит продукт на повторную проверку в начало плана, «В плане» — в конец, «Позже» убирает из плана.</p>
+    <div class="filter-row">${filters}</div>
+    <div class="table-wrap"><table class="prod-table"><thead><tr><th>Продукт</th><th>Группа</th><th>Аллергенность</th><th>Возраст</th><th>Сезон · ${MONTHS_NOM[m - 1]}</th><th>Статус</th><th></th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="7" class="muted">Нет продуктов с таким статусом</td></tr>'}</tbody></table></div></div>
+    <div class="card"><h2>Статусы</h2><div class="chips">${Object.keys(STATUS).map(k => `${statusPill(k)}<span class="small muted" style="margin-right:12px">${STATUS[k].label}</span>`).join('')}</div></div>`;
+}
+function openProduct(id) {
+  const p = id ? prod(id) : { name: '', emoji: '', group: 'veg', allergen: 'low', minAge: 6, days: null, status: 'planned', season: [], frozen: false, note: '' };
+  if (!p) return;
+  const f = $('#pForm'), el = f.elements;
+  f.dataset.id = id || '';
+  $('#pTitle').textContent = id ? 'Изменить продукт' : 'Новый продукт';
+  el.pGroup.innerHTML = Object.entries(GROUPS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  el.pAllergen.innerHTML = Object.entries(ALLERGEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  el.pStatus.innerHTML = Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+  el.pName.value = p.name; el.pEmoji.value = p.emoji || ''; el.pGroup.value = p.group; el.pAllergen.value = p.allergen;
+  el.pMinAge.value = p.minAge != null ? p.minAge : 6; el.pDays.value = p.days || ''; el.pStatus.value = p.status;
+  el.pFrozen.checked = !!p.frozen; el.pNote.value = p.note || '';
+  $('#pMonths').innerHTML = MONTHS_SHORT.map((mn, i) => `<button type="button" class="mchip ${(p.season || []).includes(i + 1) ? 'on' : ''}" data-action="toggle-month" data-m="${i + 1}">${mn}</button>`).join('');
+  $('#pDelete').hidden = !id;
+  $('#pDialog').showModal();
+}
+
+/* ============ norms ============ */
+function renderNorms() {
+  const a = ageAt(state.child.birth, todayISO()), m = a ? a.m : 6;
+  const col = m < 7 ? 1 : m < 8 ? 2 : m < 9 ? 3 : 4;
+  const heads = ['', '6 мес.', '7 мес.', '8 мес.', '9–12 мес.'];
+  const normRows = NORMS.map(r => `<tr>${r.map((c, i) => `<td class="${i === col ? 'hl' : ''}">${i === 0 ? `<b>${c}</b>` : c}</td>`).join('')}</tr>`).join('');
+  const okBy = g => byStatus('ok').filter(p => p.group === g).map(p => lc(p.name));
+  const sched = buildSchedule();
+  const cur = sched[0] && sched[0].state === 'current' && sched[0].product ? sched[0].product : null;
+  const cereals = okBy('cereal'), veg = okBy('veg'), fruit = okBy('fruit'), meat = okBy('meat'), fat = okBy('fat'), dairy = okBy('dairy'), egg = okBy('egg'), fish = okBy('fish');
+  const nextMeat = sched.find(s => s.product && s.product.group === 'meat');
+  const curHint = g => cur && g.includes(cur.group) ? `<span class="pill k-new">+ ${esc(lc(cur.name))} — новый продукт, перед основным блюдом</span>` : '';
+  const dayRows = [
+    ['06:00', 'Грудное молоко или смесь', ''],
+    ['10:00', `Каша: ${cereals.join(' / ') || '—'}${egg.length ? ' + желток' : ''}${fruit.length ? ' · можно 1–2 ч. л. фруктового пюре' : ''}`, curHint(['cereal', 'egg', 'dairy', 'fruit'])],
+    ['14:00', `Овощи: ${veg.join(', ') || '—'} (1–3 вида)${meat.length ? ` + мясо: ${meat.join(' / ')}` : (nextMeat ? ` · мясо — по плану с ${fmtShort(nextMeat.start)}` : '')}${fish.length && m >= 8 ? ' (рыба 1–2 раза в неделю вместо мяса)' : ''}${fat.length ? ' + 1 ч. л. масла' : ''}`, curHint(['veg', 'meat', 'fat', 'fish', 'other'])],
+    ['18:00', `${dairy.length && m >= 8 ? `Кисломолочное / творог: ${dairy.join(', ')}` : 'Грудное молоко или смесь'}${fruit.length ? ` + фрукты: ${fruit.join(', ')}` : ''}`, ''],
+    ['22:00', 'Грудное молоко или смесь', ''],
+  ];
+  $('#norms').innerHTML = `
+    <div class="grid two">
+      <div class="card"><h2>Пример дня из того, что уже можно</h2>
+        <p class="lead">Собран из продуктов со статусом «Ест» и обновляется вместе с планом. Время примерное; при грудном вскармливании ночные кормления — по требованию.</p>
+        <table><tbody>${dayRows.map(r => `<tr><td style="width:70px;font-variant-numeric:tabular-nums"><b>${r[0]}</b></td><td>${r[1]}${r[2] ? `<div class="tags">${r[2]}</div>` : ''}</td></tr>`).join('')}</tbody></table>
+      </div>
+      <div class="card"><h2>Как вводить новый продукт</h2><ul class="clean">
+        <li>Один новый продукт за раз; следующий — через ${daysWord(state.settings.daysNew)}.</li>
+        <li>В первой половине дня, перед основным блюдом, с ложечки.</li>
+        <li>Начинать с ½–1 ч. л. и удваивать порцию каждый день.</li>
+        <li>Монопюре без соли, сахара и специй; магазинное — с пометкой «для детского питания».</li>
+        <li>Не вводить новое во время болезни и за 2–3 дня до и после прививки.</li>
+        <li>Отказ — ещё не «не любит»: новый вкус предлагают 8–15 раз.</li>
+        <li>С 8 месяцев — пюре погуще и мягкие кусочки, чтобы учиться жевать.</li>
+        <li>Вода из чашки или поильника — понемногу, вместе с прикормом.</li>
+        <li>До года не нужны: соки, соль, сахар, цельное коровье молоко. Мёд — нельзя.</li>
+      </ul></div>
+    </div>
+    <div class="card"><h2>Ориентировочные объёмы в день</h2>
+      <p class="lead">Подсвечен столбец по текущему возрасту${a ? ` (${fmtAge(a)})` : ''}. Это средние ориентиры: аппетит у малышей разный, важнее прибавка в весе и самочувствие.</p>
+      <div class="table-wrap"><table class="norm-table" style="min-width:620px"><thead><tr>${heads.map((h, i) => `<th class="${i === col ? 'hl' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${normRows}</tbody></table></div>
+      <p class="small muted" style="margin-top:12px">* Желток, рыба, молочные продукты (включая сливочное масло) — более аллергенные. Учитывая красные щёчки, вводите их только когда кожа чистая, и сроки обсудите с педиатром. Порядок и сроки — по мотивам Национальной программы оптимизации вскармливания детей первого года жизни (РФ).</p>
+    </div>`;
+}
+
+/* ============ season ============ */
+function renderSeason() {
+  const m = ui.seasonMonth;
+  const a = ageAt(state.child.birth, todayISO()), age = a ? a.m : 6;
+  const fresh = SEASONAL.filter(x => x.months.includes(m) && x.minAge <= 12);
+  const frozen = SEASONAL.filter(x => x.frozen && !x.months.includes(m) && x.minAge <= 12);
+  const early = SEASONAL.filter(x => x.months.includes(m) && x.minAge > 12);
+  const ageTxt = x => x.minAge > 24 ? 'после 3 лет' : x.minAge > 12 ? 'после года' : (x.minAge <= age ? 'по возрасту — можно' : `с ${x.minAge} мес.`);
+  const card = x => {
+    const p = x.pid ? prod(x.pid) : null;
+    return `<div class="sitem"><div class="sem">${x.emoji}</div><div><div class="sname">${esc(x.name)}</div>
+      <div class="smeta">${ageTxt(x)}${p ? ' ' + statusPill(p.status) : ''}</div>${x.note ? `<div class="snote">${esc(x.note)}</div>` : ''}</div></div>`;
+  };
+  const winter = m === 12 || m <= 3;
+  const tips = winter
+    ? `<ul class="clean">
+        <li><b>Шоковая заморозка</b> сохраняет витамины лучше, чем «свежие» овощи после долгой дороги. Варить, не размораживая.</li>
+        <li><b>Баночное пюре «для детского питания»</b> — хороший зимний вариант: его проверяют на нитраты и тяжёлые металлы. Берите монокомпонентное.</li>
+        <li><b>Овощи из лёжки</b> (картофель, морковь, свёкла): чистить потолще, у моркови срезать верхушку, нарезанное вымачивать 1–2 часа.</li>
+        <li><b>Яблоки и груши</b> — зелёных и жёлтых зимних сортов: Антоновка, Семеренко, Голден, Конференция. Красные — позже.</li>
+        <li><b>Цитрусовые, хурма, гранат, киви</b> хоть и в сезоне, — после года и позже.</li></ul>`
+    : `<ul class="clean"><li>Берите местное и сезонное: меньше дороги — больше вкуса и витаминов.</li>
+        <li>Овощи вымачивать не нужно, если они с проверенной грядки; магазинные ранние — лучше вымочить 1–2 часа.</li>
+        <li>Летом можно заморозить кабачок, брокколи, цветную капусту на зиму.</li></ul>`;
+  $('#season').innerHTML = `
+    <div class="card"><h2>Что в сезоне</h2>
+      <div class="months-bar">${MONTHS_NOM.map((n, i) => `<button class="chip ${m === i + 1 ? 'on' : ''}" data-action="season-month" data-m="${i + 1}">${n}${curMonth() === i + 1 ? ' •' : ''}</button>`).join('')}</div></div>
+    <div class="card"><h2>🧺 Свежее и из лёжки · ${MONTHS_NOM[m - 1]}</h2><div class="sgrid">${fresh.map(card).join('') || '<p class="muted">—</p>'}</div></div>
+    ${frozen.length ? `<div class="card"><h2>🧊 Не сезон — берите заморозку или баночки</h2><div class="sgrid">${frozen.map(card).join('')}</div></div>` : ''}
+    ${early.length ? `<div class="card"><h2>⏳ В сезоне, но пока рано</h2><div class="sgrid">${early.map(card).join('')}</div></div>` : ''}
+    <div class="card"><h2>Как выбирать ${winter ? 'зимой' : 'сейчас'}</h2>${tips}</div>`;
+}
+
+/* ============ settings ============ */
+function renderSettings() {
+  const c = state.child;
+  $('#settings').innerHTML = `
+    <div class="grid two">
+      <div class="card"><h2>Малыш</h2>
+        <div class="form-grid">
+          <label class="f">Имя<input type="text" data-child="name" value="${esc(c.name)}"></label>
+          <label class="f">Дата рождения<input type="date" data-child="birth" value="${esc(c.birth)}" max="${todayISO()}"></label>
+          <label class="f">Вскармливание<select data-child="feeding">
+            ${[['unknown', 'не указано'], ['breast', 'грудное'], ['formula', 'смесь'], ['mixed', 'смешанное']].map(([k, v]) => `<option value="${k}" ${c.feeding === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        </div>
+        ${c.birthConfirmed ? '' : '<div class="info">Дата рождения пока примерная — ровно 6 месяцев назад. Укажите точную: от неё зависят сроки ввода мяса, капусты, рыбы и т. д.</div>'}
+      </div>
+      <div class="card"><h2>Как пользоваться</h2><ol class="clean" style="padding-left:18px;margin:0">
+        <li>Каждый день — запись в «Дневнике»: что ел, была ли реакция.</li>
+        <li>В конце шага плана — кнопка «✓ Реакции нет» или «✕ Была реакция». Даты дальше пересчитаются.</li>
+        <li>Новые продукты и смена статусов — во вкладке «Продукты».</li>
+        <li>Вкладка «Красные щёчки» сама сопоставит меню и реакции.</li>
+        <li>Раз в неделю — «Экспорт», чтобы не потерять данные.</li></ol></div>
+    </div>
+    <div class="card"><h2>Данные</h2>
+      <p class="lead">Всё хранится только в этом браузере на этом компьютере — никуда не отправляется. Чтобы перенести на другой компьютер или телефон, сделайте экспорт и затем импорт файла.</p>
+      <div class="btn-row"><button class="btn ok" data-action="export">⬇ Экспорт (файл .json)</button><button class="btn ghost" data-action="import">⬆ Импорт</button><button class="btn ghost" data-action="print">🖨 Печать текущей вкладки</button><button class="btn ghost" data-action="reset" style="color:var(--rx)">Сбросить всё к исходному</button></div>
+    </div>`;
+}
+
+/* ============ app ============ */
+function renderAll() {
+  renderHero(); renderOverview(); renderPlan(); renderDiaryForm(); renderDiaryList();
+  renderAnalysis(); renderProducts(); renderNorms(); renderSeason(); renderSettings();
+}
+const TABS = ['overview', 'plan', 'diary', 'analysis', 'products', 'norms', 'season', 'settings'];
+function go(tab, anchor) {
+  if (!TABS.includes(tab)) tab = 'overview';
+  ui.tab = tab;
+  $$('.tab').forEach(s => { s.hidden = s.id !== 'tab-' + tab; });
+  $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  try { history.replaceState(null, '', '#' + tab); } catch (e) { /* file:// may refuse */ }
+  if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
+  else window.scrollTo({ top: 0 });
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `prikorm-${todayISO()}.json`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('Файл сохранён в «Загрузки»');
+}
+
+document.addEventListener('click', e => {
+  const tb = e.target.closest('#tabs button');
+  if (tb) return go(tb.dataset.tab);
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const a = el.dataset.action, id = el.dataset.id;
+  switch (a) {
+    case 'go': go(el.dataset.tab, el.dataset.anchor); break;
+    case 'resolve': resolveFirst(el.dataset.result); break;
+    case 'start-now': state.settings.planStart = todayISO(); commit('Шаг начинается сегодня'); break;
+    case 'base-fail': go('analysis', 'causes'); toast('Скорее всего, дело не в прикорме — проверьте другие причины и покажите дневник педиатру'); break;
+    case 'move': moveProduct(id, Number(el.dataset.dir)); break;
+    case 'set-status': setStatus(id, el.dataset.status); break;
+    case 'edit-product': openProduct(id); break;
+    case 'add-product': openProduct(null); break;
+    case 'close-dialog': $('#pDialog').close(); break;
+    case 'toggle-month': el.classList.toggle('on'); break;
+    case 'toggle-food': toggleIn(draft.foods, id); renderDiaryForm(); break;
+    case 'toggle-factor': toggleIn(draft.factors, id); renderDiaryForm(); break;
+    case 'toggle-reaction': toggleIn(draft.reactions, id); renderDiaryForm(); break;
+    case 'no-reaction': draft.reactions = []; renderDiaryForm(); break;
+    case 'toggle-allfoods': ui.showAllFoods = !ui.showAllFoods; renderDiaryForm(); break;
+    case 'copy-last': copyLast(); renderDiaryForm(); break;
+    case 'save-entry': saveEntry(); break;
+    case 'clear-entry': draft = newDraft(); renderDiaryForm(); break;
+    case 'edit-entry': loadEntry(id); renderDiaryForm(); go('diary'); break;
+    case 'del-entry': if (confirm('Удалить запись?')) { state.diary = state.diary.filter(x => x.id !== id); if (draft.id === id) draft = newDraft(); commit('Запись удалена'); } break;
+    case 'toggle-check': state.checks[id] = !state.checks[id]; commit(); break;
+    case 'filter-products': ui.prodFilter = el.dataset.filter; renderProducts(); break;
+    case 'season-month': ui.seasonMonth = Number(el.dataset.m); renderSeason(); break;
+    case 'quick-diary': draft = newDraft(); renderDiaryForm(); go('diary'); break;
+    case 'export': exportData(); break;
+    case 'import': $('#importFile').click(); break;
+    case 'print': window.print(); break;
+    case 'reset':
+      if (confirm('Сбросить все данные (план, продукты, дневник) к исходному состоянию? Сначала лучше сделать экспорт.')) { state = defaultState(); draft = newDraft(); commit('Данные сброшены'); }
+      break;
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'dNote') draft.note = t.value;
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'dDate') { if (isISO(t.value)) draft.date = t.value; return; }
+  if (t.id === 'dSev') { draft.severity = t.value; return; }
+  if (t.dataset.role === 'status') { setStatus(t.dataset.id, t.value); return; }
+  if (t.dataset.setting) {
+    const k = t.dataset.setting, s = state.settings;
+    if (k === 'baseEnabled') s.baseEnabled = t.checked;
+    else if (k === 'planStart') { if (!isISO(t.value)) return; s.planStart = t.value; }
+    else if (k === 'reactFilter') s.reactFilter = t.value;
+    else if (k === 'windowDays') s.windowDays = clampNum(t.value, 1, 3, 2);
+    else s[k] = clampNum(t.value, 1, 30, s[k]);
+    return commit();
+  }
+  if (t.dataset.child) {
+    const k = t.dataset.child;
+    if (k === 'birth') { if (!isISO(t.value)) return; state.child.birth = t.value; state.child.birthConfirmed = true; }
+    else if (k === 'name') state.child.name = t.value.trim() || 'Малыш';
+    else state.child[k] = t.value;
+    return commit('Сохранено');
+  }
+  if (t.id === 'importFile' && t.files && t.files[0]) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const obj = JSON.parse(fr.result);
+        if (!obj || !Array.isArray(obj.products)) throw new Error('bad');
+        state = migrate(obj); draft = newDraft(); commit('Данные загружены из файла');
+      } catch (err) { toast('Не получилось прочитать файл — это точно экспорт этой страницы?'); }
+      t.value = '';
+    };
+    fr.readAsText(t.files[0]);
+  }
+});
+
+$('#pForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements, id = f.dataset.id;
+  const name = el.pName.value.trim();
+  if (!name) return;
+  const data = {
+    name, emoji: el.pEmoji.value.trim(), group: el.pGroup.value, allergen: el.pAllergen.value,
+    minAge: clampNum(el.pMinAge.value, 0, 48, 6), days: el.pDays.value ? clampNum(el.pDays.value, 1, 30, 5) : null,
+    frozen: el.pFrozen.checked, note: el.pNote.value.trim(), season: $$('#pMonths .mchip.on').map(b => Number(b.dataset.m)),
+  };
+  const status = el.pStatus.value;
+  if (id) { const p = prod(id); if (p) { Object.assign(p, data); applyStatus(p, status); } }
+  else {
+    const p = Object.assign({ id: 'p' + uid(), since: null, status: 'later', order: state.products.length }, data);
+    state.products.push(p); applyStatus(p, status);
+  }
+  $('#pDialog').close();
+  commit(id ? 'Продукт обновлён' : 'Продукт добавлен');
+});
+$('#pDelete').addEventListener('click', () => {
+  const id = $('#pForm').dataset.id, p = prod(id);
+  if (!p || !confirm(`Удалить «${p.name}»? Записи в дневнике сохранятся.`)) return;
+  state.archived[id] = p.name;
+  state.products = state.products.filter(x => x.id !== id);
+  $('#pDialog').close(); commit('Продукт удалён');
+});
+
+/* tooltip */
+const tipEl = document.createElement('div'); tipEl.className = 'tip'; document.body.appendChild(tipEl);
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tipEl.style.opacity = 0; return; }
+  tipEl.textContent = t.dataset.tip; tipEl.style.opacity = 1;
+});
+document.addEventListener('mousemove', e => {
+  if (tipEl.style.opacity !== '1') return;
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 12;
+  tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+});
+
+/* start */
+normalize();
+renderAll();
+go((location.hash || '').slice(1) || 'overview');
+save();
+</script>
+</body>
+</html>
