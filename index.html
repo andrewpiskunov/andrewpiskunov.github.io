@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Страницы</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
   :root { --navy: #141b30; --paper: #efe3c6; --ink: #2a1f1a; --rust: #b4532a; --gold: #f0c35a; }
   * { box-sizing: border-box; }
@@ -16,6 +18,8 @@
            border-radius: 18px; padding: 20px 24px; box-shadow: 5px 6px 0 rgba(0,0,0,.4); transition: transform .15s; }
   a.card:hover, a.card:focus-visible { transform: translateY(-2px); }
   a.card + a.card { margin-top: 18px; }
+  a.card { display: flex; gap: 18px; align-items: center; }
+  a.card img { width: 72px; height: 72px; border-radius: 16px; flex: none; border: 2px solid #0a0e1c; }
   .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust); }
   .t { font-size: 24px; margin: 2px 0 4px; }
   .d { font-size: 16px; color: #4a4238; }
@@ -26,9 +30,12 @@
   <h1>Страницы</h1>
   <p class="sub">Игровые материалы и маленькие приложения.</p>
   <a class="card" href="ben-mishen/">
+    <img src="ben-mishen/apple-touch-icon.png" alt="">
+    <div>
     <div class="k">Корни НРИ · персонаж</div>
     <div class="t">Бен Мишень</div>
     <div class="d">Интерактивный лист персонажа для iPad: броски, стойка ножей, развитие. Отметки хранятся на устройстве.</div>
+    </div>
   </a>
   <a class="card" href="feeding-plan/">
     <div class="k">Прикорм · план</div>
