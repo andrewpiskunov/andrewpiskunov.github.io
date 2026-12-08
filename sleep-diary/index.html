@@ -1606,7 +1606,7 @@ function renderJournal(){
   const rows=[];
   for(const x of ST.sleeps){const s=x.s,e=x.e==null?now:x.e;if(s==null){continue}if(e<=d0||s>=d1)continue;rows.push({t:Math.max(s,d0),sl:x})}
   for(const e of ST.events){if(e.t>=d0&&e.t<d1)rows.push({t:e.t,ev:e})}
-  rows.sort((p,q)=>p.t-q.t);
+  rows.sort((p,q)=>q.t-p.t); // свежие записи сверху
   const g=a.cls.segs,kindOf=x=>{const seg=g.find(q=>q.ref===x);return seg?a.kind.get(seg):'nap'};
   const sleepMin=sum(rows.filter(r=>r.sl).map(r=>Math.min(r.sl.e==null?now:r.sl.e,d1)-Math.max(r.sl.s,d0)))/MIN;
   const feeds=a.sessions.filter(s_=>s_.s>=d0&&s_.s<d1).length,diapers=rows.filter(r=>r.ev&&/^diaper/.test(r.ev.type)).length;
@@ -1620,8 +1620,8 @@ function renderJournal(){
   const isToday=d0===sod(now);
   v.innerHTML='<div class="grid2"><section class="card"><div class="daynav"><button class="iconbtn" data-jday="-1" aria-label="Предыдущий день">'+ICON.left+'</button><h2>'+(isToday?'Сегодня, ':'')+fmtDate(d0,{wd:!isToday})+'</h2><button class="iconbtn" data-jday="1" aria-label="Следующий день"'+(isToday?' disabled style="opacity:.35"':'')+'>'+ICON.right+'</button></div>'+
     '<div class="small muted" style="margin-bottom:8px;text-align:center">сон за календарные сутки '+fmtDur(sleepMin*MIN)+' · кормлений '+feeds+' · подгузников '+diapers+'</div>'+
-    (rows.length?'<ul class="jlist">'+li.join('')+'</ul>':'<div class="empty">В этот день записей нет</div>')+
-    '<div class="row" style="margin-top:14px"><button class="btn" data-newsleep>＋ Сон</button><button class="btn" data-ev="">＋ Событие</button></div></section>'+
+    '<div class="row" style="margin-bottom:10px"><button class="btn" data-newsleep>＋ Сон</button><button class="btn" data-ev="">＋ Событие</button></div>'+
+    (rows.length?'<ul class="jlist">'+li.join('')+'</ul>':'<div class="empty">В этот день записей нет</div>')+'</section>'+
     '<div class="stack"><section class="card"><div class="card-h"><h2>Данные</h2></div><dl class="kv">'+
     '<dt>Снов</dt><dd>'+ST.sleeps.length+'</dd><dt>Событий</dt><dd>'+ST.events.length+'</dd>'+
     (ST.sleeps.length?'<dt>Период</dt><dd>'+fmtDate(Math.min(...ST.sleeps.filter(x=>x.s!=null).map(x=>x.s)),{y:1})+' — сегодня</dd>':'')+
