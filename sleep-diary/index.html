@@ -341,6 +341,9 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
 .big small{font-size:.5em;font-weight:650;letter-spacing:0;opacity:.8}
 table.t.mt td.n{white-space:normal}
 table.t.mt td.n.nw{white-space:nowrap}
+table.t.mt .nrm{font-size:12px;color:var(--muted);margin-top:1px}
+table.t.mt td.n{width:42%}
+table.t.mt td.n.nw{width:1.5em}
 /* телефон: эти правила должны идти последними */
 @media (max-width:520px){
   .hero{padding:18px 16px 16px;border-radius:22px}
@@ -352,6 +355,7 @@ table.t.mt td.n.nw{white-space:nowrap}
   .qbtn{flex:1 1 calc(25% - 8px);min-width:0;padding:10px 4px}
   table.t th,table.t td{padding:7px 5px}
 }
+@media (max-width:360px){.hero .minor .btn{font-size:12.5px;padding:6px 3px}.hero .minor .btn svg{display:none}.hero{padding:16px 12px 14px}}
 @media print{.tabs,.iconbtn,.hero-actions,.quick{display:none!important}}
 </style>
 </head>
@@ -1293,8 +1297,8 @@ function monthReview(a){
   if(!adv.length)adv.push('Всё в пределах возрастных ориентиров — оставляем его режим как есть.');
   return {rows,adv};
 }
-function monthTableHTML(R){return '<div class="tblwrap"><table class="t mt"><thead><tr><th></th><th class="n">У '+esc(nm()==='Магнус'?'Магнуса':nm())+'</th><th class="n">Норма</th><th></th></tr></thead><tbody>'+
-  R.rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n nw muted">'+r[2]+'</td><td class="n nw">'+r[3]+'</td></tr>').join('')+'</tbody></table></div>'}
+function monthTableHTML(R){return '<div class="tblwrap"><table class="t mt"><thead><tr><th></th><th class="n">У '+esc(nm()==='Магнус'?'Магнуса':nm())+'</th><th></th></tr></thead><tbody>'+
+  R.rows.map(r=>'<tr><td>'+r[0]+'<div class="nrm">норма '+r[2]+'</div></td><td class="n">'+r[1]+'</td><td class="n nw">'+r[3]+'</td></tr>').join('')+'</tbody></table></div>'}
 function monthCardHTML(a){
   const M=a.model,m=M.age.m;if(ST.settings.ackMonth===m||!M.personal)return '';
   const first=ST.settings.ackMonth==null,R=monthReview(a),Nn=M.Nnext,dn=Math.ceil((M.nextMonth-a.now)/DAY);
@@ -1404,7 +1408,7 @@ function modelHTML(a){
   return '<section class="card"><details class="more" data-open="model"'+(OPEN.model?' open':'')+'><summary>Как строится план и откуда эти окна</summary>'+
     '<p class="small" style="color:var(--ink2);margin-top:10px"><b>Нормы для '+M.age.m+' мес:</b> окна бодрствования '+normTxt(N)+', '+(N.naps[0]===N.naps[1]?N.naps[0]:N.naps[0]+'–'+N.naps[1])+' '+plural(N.naps[1],'сон','сна','снов')+', днём '+hm(N.day[0])+'–'+hm(N.day[1])+' ч, ночью '+hm(N.night[0])+'–'+hm(N.night[1])+' ч. '+esc(N.note)+'</p>'+
     '<p class="small" style="color:var(--ink2);margin-top:8px">Окна беру из его реальных дней: медиана за последние '+M.stat.days+' '+plural(M.stat.days,'день','дня','дней')+', свежие дни весят больше. Если окно выходит за возрастную норму, подтягиваю его к границе. Отбой не фиксирован — окна важнее часов. Цель отбоя считаю так: от отбоя до его обычного подъёма ('+fmtMinOfDay(M.wake)+') должно поместиться '+hm(N.night[0])+'–'+hm(N.night[1])+' ч ночного сна, то есть уснуть ≈ '+fmtMinOfDay(M.bedIdeal)+'. Если его привычный отбой позже, сдвигаю цель не больше чем на час.</p>'+
-    '<div class="tblwrap"><table class="t"><thead><tr><th></th><th class="n">Его медиана</th><th class="n">В плане</th><th class="n">Ориентир</th></tr></thead><tbody>'+
+    '<div class="tblwrap"><table class="t"><thead><tr><th></th><th class="n">Его</th><th class="n">В плане</th><th class="n">Норма</th></tr></thead><tbody>'+
     rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n"><b>'+r[2]+'</b></td><td class="n muted">'+r[3]+'</td></tr>').join('')+'</tbody></table></div>'+
     '<p class="small muted" style="margin-top:8px">Ориентир для отдельного окна — часть общей нормы: первое окно дня обычно самое короткое, перед ночью — самое длинное. Укладывание заложено '+Math.round(layDown()/MIN)+' мин (меняется в настройках).</p>'+
     '<h4 style="margin:14px 0 4px;font-size:14.5px">Сверка с нормой '+M.age.m+' мес</h4>'+monthTableHTML(R)+
