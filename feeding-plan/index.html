@@ -2,7 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Прикорм">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%84%3C/text%3E%3C/svg%3E">
 <title>План прикорма</title>
 <style>
 :root{
@@ -54,7 +61,7 @@ main.wrap{padding-top:24px;padding-bottom:40px}
 .lead{color:var(--ink2);margin-bottom:14px;max-width:860px}
 .muted{color:var(--muted)} .small{font-size:13px}
 .grid{display:grid;gap:18px}
-.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:18px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin-bottom:18px}
 .stat{padding:16px 20px;margin:0;border-top:4px solid var(--line)}
 .stat.ok{border-top-color:#9CCBAE}.stat.sus{border-top-color:#E9C77E}.stat.pln{border-top-color:#9DB6DD}.stat.rx{border-top-color:#E7A59C}.stat.eat{border-top-color:#B6AAD8}
 .stat .k{font-size:13px;color:var(--muted)}
@@ -145,7 +152,7 @@ tbody tr:last-child td{border-bottom:0}
 .filter-row .chip{font-size:13px;padding:4px 12px}
 
 /* forms */
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
 input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;color:var(--ink);font-weight:400;font-size:14.5px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,125,90,.15)}
@@ -193,7 +200,7 @@ label.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--i
 .mx tr.rx-row td{border-bottom:1px solid var(--line);height:34px}
 .mx tr.rx-row .mx-name{font-weight:700}
 .mx tr.gap td{height:6px}
-.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
 .cause{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;background:#fff;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .cause input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
 .cause.done{background:#F5FAF6;border-color:#CFE3D6}
@@ -204,7 +211,7 @@ label.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--i
 /* season */
 .months-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
 .months-bar .chip{padding:4px 12px;font-size:13px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
 .sitem{display:flex;gap:12px;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:#fff}
 .sem{font-size:28px;line-height:1}
 .sname{font-weight:650}
@@ -229,6 +236,139 @@ dialog h2{font-size:20px;margin-bottom:16px}
 .empty{text-align:center;padding:40px 24px}
 .empty .big{font-size:44px;margin-bottom:8px}
 footer{color:var(--muted);font-size:13px;padding:18px 0 40px;border-top:1px solid var(--line)}
+.diary-table{min-width:820px}
+.norm-table{min-width:620px}
+
+/* phone */
+.m-only,.fab{display:none}
+button,.chip,.cause,label.check{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none){
+  .btn:hover{filter:none} .btn.ghost:hover{background:#fff} .icon-btn:hover{background:#fff}
+  .tabs button:hover{background:transparent} .tabs button.active:hover{background:var(--ink)}
+  .chip:hover{border-color:var(--line)} .link:hover{text-decoration:none}
+}
+@media (max-width:640px){
+  .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .hero{padding:14px 0 10px}
+  .hero-inner{gap:10px;align-items:flex-start}
+  .brand{gap:12px}
+  .logo{width:44px;height:44px;border-radius:14px;font-size:22px}
+  h1{font-size:25px}
+  .hero-sub{font-size:13.5px;margin-top:3px}
+  .hero-meta{gap:6px}
+  .tag,.hero-warn{font-size:12px;padding:3px 10px}
+  .tabs .wrap{gap:2px;padding-top:6px;padding-bottom:6px}
+  .tabs button{padding:8px 12px;font-size:14px}
+  main.wrap{padding-top:14px;padding-bottom:24px}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+  .card{padding:16px;border-radius:16px;margin-bottom:12px}
+  .card h2{font-size:17px;margin-bottom:10px}
+  .lead{font-size:14px;margin-bottom:12px}
+  .grid{gap:12px}
+  .two{margin-bottom:12px}
+  .stats{grid-template-columns:1fr 1fr;margin-bottom:12px}
+  .stats > :last-child:nth-child(odd){grid-column:1 / -1}
+  .stat{padding:12px 14px}
+  .stat .k{font-size:12px}
+  .stat .v{font-size:26px}
+  .stat .v.txt{font-size:18px;margin-top:4px}
+  .stat .d{font-size:12px;line-height:1.35}
+  .now-title{font-size:23px}
+  .scheme{font-size:14px;padding:10px 12px}
+  .recs{gap:14px}
+  .recs li{padding-left:40px;font-size:14.5px}
+  .recs li::before{width:28px;height:28px;font-size:13px}
+
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 auto;white-space:normal;text-align:center}
+  .btn{padding:11px 16px;font-size:14.5px}
+  .btn.sm{padding:8px 12px;font-size:13.5px}
+  .icon-btn{min-width:40px;height:40px;border-radius:12px;font-size:15px}
+  .chips{gap:6px}
+  .chip{padding:8px 12px}
+  .link{padding:6px 0}
+  .flabel{gap:4px 14px}
+
+  input[type=text],input[type=date],input[type=number],select,textarea{font-size:16px;padding:9px 11px;min-width:0}
+  input[type=date]{min-height:42px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .form-grid.one{grid-template-columns:minmax(0,1fr)}
+  label.f{font-size:12.5px}
+  .form-head input[type=date]{max-width:58%}
+
+  /* tables become cards */
+  .table-wrap{margin:0;padding:0}
+  .plan-table,.prod-table,.diary-table{min-width:0}
+  .plan-table thead,.prod-table thead,.diary-table thead{display:none}
+  .plan-table,.plan-table tbody,.prod-table,.prod-table tbody,.diary-table,.diary-table tbody{display:block}
+
+  .plan-table tr{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:6px;padding:14px 0;border-bottom:1px solid var(--line2)}
+  .plan-table tr:last-child{border-bottom:0}
+  .plan-table td{display:block;padding:0;border:0;grid-column:2}
+  .plan-table td.num{grid-column:1;grid-row:1 / span 4;width:auto;padding-top:1px}
+  .plan-table td:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;white-space:normal!important}
+  .plan-table td:nth-child(2) .tags{margin-top:0}
+  .plan-table td:nth-child(3){margin-top:6px}
+  .plan-table .scheme-cell{max-width:none;margin-top:6px}
+  .plan-table .acts{justify-content:flex-start;align-items:center;margin-top:8px}
+  .plan-table .acts .sp{flex:1}
+  .plan-table tr:not(.current):not(.open) .scheme-cell{display:none}
+  .plan-table tr.current{background:#F2F9F4;border-radius:12px;padding:14px 10px 14px 8px;margin:2px 0;border-bottom:0;box-shadow:inset 3px 0 0 var(--accent)}
+  .plan-table tr.current td{background:none}
+  .plan-table tr.current td:first-child{box-shadow:none}
+  .m-only{display:inline-block}
+
+  .prod-table tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+  .prod-table tr:last-child{border-bottom:0}
+  .prod-table td{display:block;padding:0;border:0}
+  .prod-table td:nth-child(1){flex:1 1 calc(100% - 56px);min-width:0;order:1}
+  .prod-table td:nth-child(7){order:2}
+  .prod-table td:nth-child(2),.prod-table td:nth-child(3),.prod-table td:nth-child(4),.prod-table td:nth-child(5){order:3;font-size:13px;color:var(--ink2)}
+  .prod-table td:nth-child(6){order:4;flex:1 1 100%;display:flex;align-items:center;gap:10px}
+  .prod-table td:nth-child(6) select{flex:1;font-size:16px;padding:8px 10px}
+  .prod-table td:nth-child(6) .small{white-space:nowrap}
+  .prod-table td[colspan]{flex:1 1 100%}
+  .prod-note{max-width:none}
+
+  .diary-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--line2)}
+  .diary-table tr:last-child{border-bottom:0}
+  .diary-table tr.rxrow{background:var(--rx-tint);border-radius:12px;padding:12px 10px;margin:4px 0;border-bottom:0}
+  .diary-table td{display:block;padding:0;border:0;grid-column:1 / -1;background:none!important;max-width:none!important}
+  .diary-table td:nth-child(1){grid-column:1;display:flex;gap:8px;align-items:baseline;white-space:normal!important}
+  .diary-table td:nth-child(6){grid-column:2;grid-row:1}
+  .diary-table td[data-label]::before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650;margin-bottom:2px}
+  .diary-table td.is-empty{display:none}
+  .diary-actions{position:sticky;bottom:0;z-index:5;margin:14px -16px -16px;padding:18px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 28%);border-radius:0 0 16px 16px}
+
+  .norm-table{min-width:0;font-size:13px}
+  .norm-table th,.norm-table td{padding:8px 4px}
+  .norm-table th{font-size:11px;letter-spacing:0}
+  .norm-table td:first-child,.norm-table th:first-child{position:sticky;left:0;z-index:1;background:#fff;min-width:96px;padding-right:8px;box-shadow:1px 0 0 var(--line2)}
+
+  .legend{gap:6px 14px;font-size:12.5px}
+  .rk-row{padding:12px 0;gap:8px}
+  .bar-line{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;font-size:12.5px}
+  .mx .mx-name{min-width:0;font-size:12.5px;padding-right:8px}
+  .mx .mxn{display:block;max-width:116px;overflow:hidden;text-overflow:ellipsis}
+  .mx td{width:26px;height:26px} .mx th{min-width:26px}
+  .cause{padding:12px 14px}
+
+  .months-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+  .months-bar::-webkit-scrollbar{display:none}
+  .months-bar .chip{flex:none}
+  .sgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .sitem{padding:10px 12px}
+
+  dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:92dvh}
+  dialog form{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  dialog h2{margin-bottom:12px}
+  .dlg-actions{flex-wrap:wrap;gap:8px}
+
+  .fab{display:inline-flex;align-items:center;gap:6px;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border:0;border-radius:999px;padding:14px 20px;background:var(--accent);color:#fff;font-weight:650;font-size:15px;box-shadow:0 8px 24px rgba(47,100,71,.35);cursor:pointer}
+  body[data-tab=diary] .fab{display:none}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 
 @media print{
   .tabs,.no-print,.btn,.icon-btn,.link,.hero-warn,#toast,.tip,.btn-row,.acts{display:none!important}
@@ -280,7 +420,7 @@ footer{color:var(--muted);font-size:13px;padding:18px 0 40px;border-top:1px soli
 </main>
 
 <footer class="wrap">
-  Справочная страница, не заменяет осмотр и консультацию педиатра или аллерголога. Ориентиры — по общим принципам Национальной программы оптимизации вскармливания детей первого года жизни (РФ) и рекомендациям ВОЗ/ESPGHAN; для малыша со склонностью к покраснениям сроки ввода аллергенных продуктов взяты с запасом. Данные хранятся только в этом браузере — делайте экспорт для резервной копии.
+  Справочная страница, не заменяет осмотр и консультацию педиатра или аллерголога. Ориентиры — по общим принципам Национальной программы оптимизации вскармливания детей первого года жизни (РФ) и рекомендациям ВОЗ/ESPGHAN; для малыша со склонностью к покраснениям сроки ввода аллергенных продуктов взяты с запасом. Данные хранятся только в этом браузере на этом устройстве — делайте экспорт для резервной копии.
 </footer>
 
 <dialog id="pDialog">
@@ -310,6 +450,7 @@ footer{color:var(--muted);font-size:13px;padding:18px 0 40px;border-top:1px soli
   </form>
 </dialog>
 
+<button type="button" class="fab no-print" data-action="go" data-tab="diary" aria-label="Запись в дневник">📓 Запись</button>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -911,6 +1052,7 @@ function renderPlan() {
     const tags = `<div class="tags">${kindPill(st)}${p ? allergenDots(p.allergen) : ''}</div>`;
     const note = p && p.note ? `<div class="small muted" style="margin-top:6px">💡 ${esc(p.note)}</div>` : '';
     let acts = i === 0 ? firstActions(st, true) : '';
+    if (st.state !== 'current') acts = '<button type="button" class="link m-only sch-toggle" data-action="toggle-scheme">Как давать ▾</button><span class="m-only sp"></span>' + acts;
     if (p) {
       const j = pendSteps.indexOf(st);
       acts += `<button class="icon-btn" title="Раньше" data-action="move" data-id="${p.id}" data-dir="-1" ${j === 0 ? 'disabled' : ''}>↑</button>`
@@ -922,7 +1064,7 @@ function renderPlan() {
       <td class="num">${i + 1}</td>
       <td style="white-space:nowrap"><b>${fmtRange(st.start, st.end)}</b><div class="small muted">${daysWord(st.days)}${a ? ` · ${a.m} мес.` : ''}</div>${badge}</td>
       <td>${stepTitleHtml(st)}${tags}${shift}</td>
-      <td class="scheme-cell">${stepScheme(st)}${note}</td>
+      <td class="scheme-cell"><div class="scheme-body">${stepScheme(st)}${note}</div></td>
       <td><div class="acts">${acts}</div></td>
     </tr>`;
   }).join('');
@@ -989,7 +1131,7 @@ function renderDiaryForm() {
       <div class="field"><div class="flabel">Обстоятельства — их анализ тоже проверит как возможную причину</div><div class="chips">${factorChips}</div></div>
       <div class="field"><div class="flabel">Заметка</div>
         <textarea id="dNote" placeholder="Например: щёчки покраснели через 2 часа после обеда; мама ела творог; гуляли при −12°">${esc(draft.note)}</textarea></div>
-      <div class="btn-row"><button class="btn ok" data-action="save-entry">${draft.id ? 'Сохранить изменения' : 'Сохранить запись'}</button>
+      <div class="btn-row diary-actions"><button class="btn ok" data-action="save-entry">${draft.id ? 'Сохранить изменения' : 'Сохранить запись'}</button>
         <button class="btn ghost" data-action="clear-entry">${draft.id ? 'Отмена' : 'Очистить'}</button></div>
     </div>`;
 }
@@ -1006,12 +1148,12 @@ function renderDiaryList() {
     const rx = (e.reactions || []).length ? e.reactions.map(r => `<span class="mini rx">${esc(REACTIONS[r] ? REACTIONS[r].label : r)}</span>`).join('') + (sev ? `<div class="small muted">${sev}</div>` : '') : '<span class="small muted">нет</span>';
     return `<tr class="${(e.reactions || []).length ? 'rxrow' : ''}">
       <td style="white-space:nowrap"><b>${fmtD(e.date)}</b><div class="small muted">${WD[fromISO(e.date).getDay()]}</div></td>
-      <td>${foods || '<span class="small muted">—</span>'}</td><td>${rx}</td><td>${fx || '<span class="small muted">—</span>'}</td>
-      <td class="small" style="max-width:260px">${esc(e.note || '')}</td>
+      <td data-label="Ел(а)">${foods || '<span class="small muted">—</span>'}</td><td data-label="Реакция">${rx}</td><td data-label="Обстоятельства" class="${fx ? '' : 'is-empty'}">${fx || '<span class="small muted">—</span>'}</td>
+      <td data-label="Заметка" class="small ${e.note ? '' : 'is-empty'}" style="max-width:260px">${esc(e.note || '')}</td>
       <td><div class="acts"><button class="icon-btn" title="Изменить" data-action="edit-entry" data-id="${e.id}">✎</button><button class="icon-btn" title="Удалить" data-action="del-entry" data-id="${e.id}">🗑</button></div></td></tr>`;
   }).join('');
   $('#diaryList').innerHTML = `<div class="card"><h2>Записи <span class="small muted" style="font-weight:400">· ${list.length}</span></h2>
-    <div class="table-wrap"><table style="min-width:820px"><thead><tr><th>Дата</th><th>Ел(а)</th><th>Реакция</th><th>Обстоятельства</th><th>Заметка</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    <div class="table-wrap"><table class="diary-table"><thead><tr><th>Дата</th><th>Ел(а)</th><th>Реакция</th><th>Обстоятельства</th><th>Заметка</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 /* ============ analysis ============ */
@@ -1051,7 +1193,7 @@ function renderMatrix(an) {
       const has = day.items.has(r.id);
       return `<td class="${rx}" data-tip="${esc(`${fmtD(d)}: ${l.name} — ${has ? (l.factor ? 'было' : 'был в меню') : (l.factor ? 'не было' : 'не было в меню')}`)}">${has ? '<span class="cell"></span>' : ''}</td>`;
     }).join('');
-    return `<tr><td class="mx-name">${esc(l.emoji)} ${esc(l.name)}</td>${cells}</tr>`;
+    return `<tr><td class="mx-name" data-tip="${esc(l.name)}"><span class="mxn">${esc(l.emoji)} ${esc(l.name)}</span></td>${cells}</tr>`;
   }).join('');
   return `<div class="card"><h2>Карта дневника <span class="small muted" style="font-weight:400">· последние ${daysWord(cols.length)}</span></h2>
     <p class="lead">Ищите строку, у которой квадратики стоят в «красных» столбцах (дни с реакцией) или за день до них — и почти не стоят в остальные дни.</p>
@@ -1063,7 +1205,7 @@ function renderAnalysis() {
   const s = state.settings, an = analyze();
   const controls = `<div class="card"><h2>Ищем, от чего красные щёчки</h2>
     <p class="lead">Страница сравнивает дни, когда продукт был в меню, с днями без него: насколько чаще после него появлялась реакция. Чем больше записей — и «спокойных» дней тоже, — тем точнее вывод. Это подсказка для вас и педиатра, а не диагноз.</p>
-    <div class="form-grid">
+    <div class="form-grid one">
       <label class="f">Реакция связана с едой, если появилась<select data-setting="windowDays">
         <option value="1" ${s.windowDays == 1 ? 'selected' : ''}>в тот же день</option>
         <option value="2" ${s.windowDays == 2 ? 'selected' : ''}>в тот же или на следующий день</option>
@@ -1203,7 +1345,7 @@ function renderNorms() {
     </div>
     <div class="card"><h2>Ориентировочные объёмы в день</h2>
       <p class="lead">Подсвечен столбец по текущему возрасту${a ? ` (${fmtAge(a)})` : ''}. Это средние ориентиры: аппетит у малышей разный, важнее прибавка в весе и самочувствие.</p>
-      <div class="table-wrap"><table class="norm-table" style="min-width:620px"><thead><tr>${heads.map((h, i) => `<th class="${i === col ? 'hl' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${normRows}</tbody></table></div>
+      <div class="table-wrap"><table class="norm-table"><thead><tr>${heads.map((h, i) => `<th class="${i === col ? 'hl' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${normRows}</tbody></table></div>
       <p class="small muted" style="margin-top:12px">* Желток, рыба, молочные продукты (включая сливочное масло) — более аллергенные. Учитывая красные щёчки, вводите их только когда кожа чистая, и сроки обсудите с педиатром. Порядок и сроки — по мотивам Национальной программы оптимизации вскармливания детей первого года жизни (РФ).</p>
     </div>`;
 }
@@ -1263,7 +1405,7 @@ function renderSettings() {
         <li>Раз в неделю — «Экспорт», чтобы не потерять данные.</li></ol></div>
     </div>
     <div class="card"><h2>Данные</h2>
-      <p class="lead">Всё хранится только в этом браузере на этом компьютере — никуда не отправляется. Чтобы перенести на другой компьютер или телефон, сделайте экспорт и затем импорт файла.</p>
+      <p class="lead">Всё хранится только в этом браузере на этом устройстве — никуда не отправляется. Чтобы перенести данные на другой телефон или компьютер, сделайте экспорт и затем импорт файла. На телефоне экспорт откроет меню «Поделиться»: файл можно сохранить в «Файлы» или отправить себе в мессенджер.</p>
       <div class="btn-row"><button class="btn ok" data-action="export">⬇ Экспорт (файл .json)</button><button class="btn ghost" data-action="import">⬆ Импорт</button><button class="btn ghost" data-action="print">🖨 Печать текущей вкладки</button><button class="btn ghost" data-action="reset" style="color:var(--rx)">Сбросить всё к исходному</button></div>
     </div>`;
 }
@@ -1272,6 +1414,17 @@ function renderSettings() {
 function renderAll() {
   renderHero(); renderOverview(); renderPlan(); renderDiaryForm(); renderDiaryList();
   renderAnalysis(); renderProducts(); renderNorms(); renderSeason(); renderSettings();
+  afterShow(ui.tab);
+}
+/* keep horizontally scrolled strips useful on a phone */
+function centerIn(box, el) {
+  if (!box || !el || box.scrollWidth <= box.clientWidth) return;
+  const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+  box.scrollLeft += (r.left - b.left) - (b.width - r.width) / 2;
+}
+function afterShow(tab) {
+  if (tab === 'analysis') $$('#analysis .mx-wrap').forEach(w => { w.scrollLeft = w.scrollWidth; });
+  if (tab === 'season') { const on = $('#season .months-bar .chip.on'); if (on) centerIn(on.parentElement, on); }
 }
 const TABS = ['overview', 'plan', 'diary', 'analysis', 'products', 'norms', 'season', 'settings'];
 function go(tab, anchor) {
@@ -1279,6 +1432,9 @@ function go(tab, anchor) {
   ui.tab = tab;
   $$('.tab').forEach(s => { s.hidden = s.id !== 'tab-' + tab; });
   $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.body.dataset.tab = tab;
+  const ab = $('#tabs button.active'); if (ab) centerIn(ab.parentElement, ab);
+  afterShow(tab);
   try { history.replaceState(null, '', '#' + tab); } catch (e) { /* file:// may refuse */ }
   if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
   else window.scrollTo({ top: 0 });
@@ -1289,15 +1445,30 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 function exportData() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const json = JSON.stringify(state, null, 2), name = `prikorm-${todayISO()}.json`;
+  const blob = new Blob([json], { type: 'application/json' });
+  if (window.matchMedia && matchMedia('(hover: none)').matches && navigator.canShare) {
+    let file = null;
+    try { file = new File([blob], name, { type: 'application/json' }); } catch (e) { /* old browser */ }
+    if (file && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'План прикорма — данные' })
+        .then(() => toast('Файл с данными отправлен'))
+        .catch(err => { if (!err || err.name !== 'AbortError') downloadBlob(blob, name); });
+      return;
+    }
+  }
+  downloadBlob(blob, name);
+}
+function downloadBlob(blob, name) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `prikorm-${todayISO()}.json`;
+  a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast('Файл сохранён в «Загрузки»');
 }
 
 document.addEventListener('click', e => {
+  if (touchUI()) { const tt = e.target.closest('[data-tip]'); if (tt) showTipFor(tt); }
   const tb = e.target.closest('#tabs button');
   if (tb) return go(tb.dataset.tab);
   const el = e.target.closest('[data-action]');
@@ -1326,7 +1497,8 @@ document.addEventListener('click', e => {
     case 'del-entry': if (confirm('Удалить запись?')) { state.diary = state.diary.filter(x => x.id !== id); if (draft.id === id) draft = newDraft(); commit('Запись удалена'); } break;
     case 'toggle-check': state.checks[id] = !state.checks[id]; commit(); break;
     case 'filter-products': ui.prodFilter = el.dataset.filter; renderProducts(); break;
-    case 'season-month': ui.seasonMonth = Number(el.dataset.m); renderSeason(); break;
+    case 'season-month': ui.seasonMonth = Number(el.dataset.m); renderSeason(); afterShow('season'); break;
+    case 'toggle-scheme': { const tr = el.closest('tr'); tr.classList.toggle('open'); el.textContent = tr.classList.contains('open') ? 'Скрыть ▴' : 'Как давать ▾'; break; }
     case 'quick-diary': draft = newDraft(); renderDiaryForm(); go('diary'); break;
     case 'export': exportData(); break;
     case 'import': $('#importFile').click(); break;
@@ -1418,6 +1590,31 @@ document.addEventListener('mousemove', e => {
   if (y + h > innerHeight - 8) y = e.clientY - h - 12;
   tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
 });
+/* on touch screens a tap shows the hint above the tapped cell for a few seconds */
+function touchUI() { return !!(window.matchMedia && matchMedia('(hover: none)').matches); }
+let tipTimer;
+function showTipFor(el) {
+  tipEl.textContent = el.dataset.tip; tipEl.style.opacity = 1;
+  const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  const y = r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8;
+  tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+  clearTimeout(tipTimer); tipTimer = setTimeout(() => { tipEl.style.opacity = 0; }, 2600);
+}
+window.addEventListener('scroll', () => { if (touchUI()) tipEl.style.opacity = 0; }, { passive: true });
+
+/* home-screen icon, drawn with the phone's own emoji font */
+(function touchIcon() {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 180;
+    const g = c.getContext('2d');
+    g.fillStyle = '#E3F0E7'; g.fillRect(0, 0, 180, 180);
+    g.font = '110px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥄', 90, 98);
+    const l = document.createElement('link'); l.rel = 'apple-touch-icon'; l.href = c.toDataURL('image/png');
+    document.head.appendChild(l);
+  } catch (e) { /* no canvas — the browser will use a screenshot */ }
+})();
 
 /* start */
 normalize();
