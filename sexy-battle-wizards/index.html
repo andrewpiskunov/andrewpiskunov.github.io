@@ -242,8 +242,10 @@ button{font:inherit;color:inherit}
 @keyframes swapPop{40%{transform:scale(1.06) rotate(-1.5deg)}}
 
 /* ---------- table / roller ---------- */
-.table-grid{display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.table-grid{display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .tcol{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px);min-width:0}
+/* левая колонка едет рядом с памяткой; top считает JS, чтобы низ колонки (заметки) оставался на экране */
+.tcol.side{position:sticky;top:16px}
 .who{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:18px}
 .who .cardbox{max-width:300px;margin:0 auto}
 .track{margin-top:16px}
@@ -391,18 +393,24 @@ button{font:inherit;color:inherit}
 .verdict .vsee{font-size:12.5px;color:var(--dim)}
 
 /* ---------- заметки ---------- */
-.notes{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.notes{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .who #cocktails{flex-direction:column;gap:6px;white-space:normal;text-align:center;line-height:1.1}
 .who #cocktails small{font:600 11px/1.2 var(--f-ui);letter-spacing:.02em;text-transform:none;opacity:.7}
-.notes .nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.notes .nt{font:700 32px/1 var(--f-hand)}
+.notes .nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 2px}
+.notes .nt{font:700 26px/1 var(--f-hand);color:var(--paper)}
 .notes .nwho{font:900 italic 15px/1.2 var(--f-disp);color:#ffe7a6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.notes textarea{width:100%;flex:1;min-height:360px;resize:vertical;border:0;border-radius:12px;padding:6px 14px 18px 46px;font:500 15px/28px var(--f-ui);color:var(--ink);
-  background:linear-gradient(90deg,transparent 33px,rgba(255,59,141,.5) 33px,rgba(255,59,141,.5) 34.5px,transparent 34.5px),repeating-linear-gradient(180deg,transparent 0 27px,rgba(27,16,38,.15) 27px 28px),#f3e8d2;
-  background-attachment:local;box-shadow:inset 0 2px 12px rgba(0,0,0,.14),0 16px 30px -18px rgba(0,0,0,.9)}
-.notes textarea::placeholder{color:rgba(27,16,38,.42)}
-.notes textarea:focus{outline:2px solid var(--pink2);outline-offset:3px}
-.notes .nf{font-size:12px;color:var(--dim)}
+.notes .pad{position:relative;border-radius:18px;background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px var(--line),inset 0 10px 26px rgba(0,0,0,.35);transition:box-shadow .25s}
+.notes .pad:focus-within{box-shadow:inset 0 0 0 1.5px rgba(242,195,91,.55),inset 0 10px 26px rgba(0,0,0,.35),0 0 0 4px rgba(255,59,141,.12),0 0 34px -10px rgba(255,59,141,.6)}
+.notes .pad::before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,195,91,.55),transparent);pointer-events:none}
+.notes textarea{display:block;width:100%;min-height:200px;max-height:560px;resize:none;overflow-y:auto;border:0;outline:0;
+  padding:12px 18px 16px;font:500 14.5px/28px var(--f-ui);color:var(--paper);caret-color:var(--pink);
+  background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(244,234,214,.085) 27px 28px) 0 6px/100% calc(100% - 6px) no-repeat local;
+  scrollbar-width:thin;scrollbar-color:rgba(244,234,214,.25) transparent}
+.notes textarea::placeholder{font:700 23px/28px var(--f-hand);color:rgba(244,234,214,.32)}
+.notes textarea::selection{background:var(--pink);color:#1a0612}
+.notes .nf{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.35;color:var(--dim);padding:0 2px}
+.notes .nf::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#7dffa8;box-shadow:0 0 8px #7dffa8;transition:background .2s,box-shadow .2s}
+.notes .nf.saving::before{background:var(--pink);box-shadow:0 0 8px var(--pink)}
 
 /* ---------- памятка по правилам ---------- */
 .rules{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.6vw,32px);scroll-margin-top:20px}
@@ -448,7 +456,7 @@ button{font:inherit;color:inherit}
   .odds{gap:3px}
   .odds .ob b{font-size:8.5px;letter-spacing:.02em}
   .odds .ob span{font-size:15px}
-  .notes textarea{min-height:260px}
+  .notes textarea{min-height:180px}
 }
 
 /* ---------- responsive ---------- */
@@ -613,11 +621,11 @@ button{font:inherit;color:inherit}
     <p>Бросьте столько d6, сколько очков в самой подходящей характеристике, и выберите наибольший результат. Сложность зависит от значимости успеха, а не от трудности самого действия.</p>
   </div>
   <div class="table-grid">
-    <div class="tcol">
+    <div class="tcol side">
       <aside class="who" id="who" aria-label="Карточка мага"></aside>
       <div class="notes" id="notesBox">
         <div class="nh"><label class="nt" for="notes">Заметки</label><span class="nwho" id="notesWho"></span></div>
-        <textarea id="notes" spellcheck="true" placeholder="Кого очаровали, что взорвали, кому задолжали фее…"></textarea>
+        <div class="pad"><textarea id="notes" spellcheck="true" placeholder="кого очаровали, что взорвали, кому задолжали фее…"></textarea></div>
         <div class="nf" id="notesState"></div>
       </div>
     </div>
@@ -1332,10 +1340,14 @@ function renderWho() {
   $('#rCount').textContent = n;
   renderOdds(n);
   const ta = $('#notes');
-  if (document.activeElement !== ta) ta.value = S.notes || '';
+  if (document.activeElement !== ta) { ta.value = S.notes || ''; fitNotes(); }
   $('#notesWho').textContent = S.name;
   $('#notesState').textContent = notesHint();
 }
+// поле заметок растёт вместе с текстом (дальше max-height — прокрутка)
+function fitNotes() { const ta = $('#notes'); ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+// липкая левая колонка: если она выше экрана, прилипает низом, чтобы заметки были видны
+function stickSide() { const c = $('.tcol.side'); if (c) c.style.top = Math.min(16, innerHeight - c.offsetHeight - 16) + 'px'; }
 function buildTable() {
   const who = $('#who');
   who.innerHTML = `<div class="cardbox" id="whoBox"></div><div id="whoTracks"></div><div class="conseq" id="conseq" aria-live="polite"></div><button class="btn ghost" id="cocktails">Коктейли и интриги<small>вернуться в коллегию и снять весь стресс</small></button>`;
@@ -1354,17 +1366,19 @@ function buildTable() {
   $('#rDiff').onclick = e => { const b = e.target.closest('button'); if (b) { rDiff = +b.dataset.d; renderWho(); } };
   $('.stepper').onclick = e => { const b = e.target.closest('button'); if (b) { rSpend = Math.max(0, Math.min(S.resolve, rSpend + +b.dataset.spend)); renderWho(); } };
   $('#rGo').onclick = rollDice;
+  if (window.ResizeObserver) new ResizeObserver(stickSide).observe($('.tcol.side'));
+  addEventListener('resize', () => { stickSide(); fitNotes(); });
   const ta = $('#notes'); let nT;
   ta.addEventListener('input', () => {
     S.notes = ta.value; persist();
-    $('#notesState').textContent = 'Сохраняю…';
-    clearTimeout(nT); nT = setTimeout(() => { syncCol(); $('#notesState').textContent = notesHint(); }, 450);
+    fitNotes(); const st = $('#notesState'); st.textContent = 'Сохраняю…'; st.classList.add('saving');
+    clearTimeout(nT); nT = setTimeout(() => { syncCol(); st.textContent = notesHint(); st.classList.remove('saving'); }, 450);
   });
   $('#verdict').addEventListener('click', e => {
     const b = e.target.closest('.tolog'); if (!b || b.disabled) return;
     const cur = (S.notes || '').replace(/\s+$/, '');
     S.notes = (cur ? cur + '\n' : '') + '• ' + b.dataset.log;
-    $('#notes').value = S.notes; persist(); syncCol();
+    $('#notes').value = S.notes; fitNotes(); persist(); syncCol();
     b.disabled = true; b.textContent = 'Записано ✓';
   });
 }
